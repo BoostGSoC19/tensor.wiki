@@ -2,7 +2,7 @@
 
 ### Quick Links
 
-* [General Information](https://github.com/BoostGSoC18/tensor/wiki#adding-tensor-support-to-boostublas)
+* [General Information](https://github.com/BoostGSoC19/tensor/wiki/General-Information)
 * [Project Description](https://github.com/BoostGSoC18/tensor/wiki#project)
 
 ### Ashar's wiki
