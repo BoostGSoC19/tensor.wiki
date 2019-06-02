@@ -1,4 +1,3 @@
-![](https://1.bp.blogspot.com/-MmSM4OAqzBY/XG7t3oa3vAI/AAAAAAAAB2k/E03hpYapRPQIo6iZv059c66m7pLF-v37ACLcBGAs/s1600/GSoC%2B-%2BVertical%2BNarrow%2B-%2BGray%2BText%2B-%2BWhite%2BBG.png)
 
 Welcome to the tensor wiki!
 
