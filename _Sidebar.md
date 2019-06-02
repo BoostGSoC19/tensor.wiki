@@ -1,1 +1,1 @@
-# Ashar's Wiki
+# Quick Links
