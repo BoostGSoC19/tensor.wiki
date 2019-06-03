@@ -1,7 +1,8 @@
 ### Proposal
 The initial GSoC19 proposal from Boost.uBLAS is to add Boost.YAP expression templates to the library. It also included some work on the domain such as Einstein Notation and Policy for Execution device. For more information about the Project have a look at my proposal [here](https://docs.google.com/document/d/13P7rnctJKDdqyjThmCSrAljADTT_wtrpLC_7w2w8h6Y/edit?usp=sharing).
 
-> Amit Please add your Work and Proposal URL here. Once done remove this line.
+
+The Second Project is to add Design Policy to Tensor for example choosing storage type at compile time such as Sparse or Band Tensor and improving the design by add compile time extents and strides which could speed things up. For more information about this project click [here](https://docs.google.com/document/d/1TlfKzKIqFgQIiDKgBlINDXdnFp7xCBqH7SvqLE-4EGU/edit?usp=sharing). I have explained things in my proposal in great detail.
 
 
 ### Mentor
