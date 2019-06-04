@@ -90,7 +90,7 @@ sparse tensor.
 
 It is a way to tell tensor how to execute the tensor operation and where to perform it for example you want to perform the tensor operation on cpu and parallel.
 
-Example code but not the final API just for getting the gist :-
+Example code but not the final API, it is just for getting the gist of the device and how it's gonna work :-
 ```cpp
 template<typename ExecutionPolicy = device::cpu::parallel>
 void do_something();
