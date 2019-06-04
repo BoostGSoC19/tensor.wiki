@@ -7,10 +7,10 @@
 
 ### Ashar's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Proposal)
-  * [Milestones and Tasks](https://github.com/BoostGSoC18/tensor/wiki#milestones-and-tasks)
+  * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#ashars-task)
 * [Implementation](https://github.com/BoostGSoC18/tensor/wiki#implementation)
-  * [Commit History](https://github.com/BoostGSoC18/tensor/commits)
-  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor)
+  * [Commit History](https://github.com/BoostGSoC19/tensor/commits)
+  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:tensor)
   * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
   * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) 
 
