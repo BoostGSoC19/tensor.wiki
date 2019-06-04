@@ -15,8 +15,8 @@
   * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) 
 
 ### Amit's wiki
-  * [Project Proposal](https://github.com/BoostGSoC18/tensor/wiki/Project-Proposal)
-  * [Milestones and Tasks](https://github.com/BoostGSoC18/tensor/wiki#milestones-and-tasks)
+  * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
+  * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#amits-task)
 * [Implementation](https://github.com/BoostGSoC18/tensor/wiki#implementation)
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits/framework)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor)
