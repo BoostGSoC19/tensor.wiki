@@ -26,4 +26,4 @@
   * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
   * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general)
 * Discussions
-  * [Helli]() 
+  * [Adding Design Policy and Design Improvements](https://github.com/BoostGSoC19/tensor/wiki/Adding-Design-Policy-and-Improving-design) 
