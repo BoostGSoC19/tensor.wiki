@@ -22,7 +22,6 @@
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits/framework)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:framework)
-  * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
   * [Documentation](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Documentation)
 * Discussions
   * [Adding Design Policy and Design Improvements](https://github.com/BoostGSoC19/tensor/wiki/Adding-Design-Policy-and-Improving-design)
