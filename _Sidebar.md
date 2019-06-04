@@ -10,7 +10,7 @@
   * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#ashars-task)
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits)
-  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:tensor)
+  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
   * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
   * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) 
 
@@ -19,6 +19,6 @@
   * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#amits-task)
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits/framework)
-  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC18:tensor)
+  * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:framework)
   * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
   * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) 
