@@ -6,7 +6,7 @@
 * [Project Description](https://github.com/BoostGSoC19/tensor/wiki/Project-Description)
 
 ### Ashar's wiki
-  * [Project Proposal](https://github.com/BoostGSoC18/tensor/wiki/Project-Proposal)
+  * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Proposal)
   * [Milestones and Tasks](https://github.com/BoostGSoC18/tensor/wiki#milestones-and-tasks)
 * [Implementation](https://github.com/BoostGSoC18/tensor/wiki#implementation)
   * [Commit History](https://github.com/BoostGSoC18/tensor/commits)
