@@ -14,7 +14,7 @@
   * [Major Changes](https://github.com/BoostGSoC18/tensor/wiki/Modification)
   * [Documentation](https://github.com/BoostGSoC18/tensor/wiki/Documentation#general) 
 * Discussions
-  * [Approach for expression optimization]()
+  * [Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
   * [Workaround for UBLAS and YAP expression integration]()
 
 ### Amit's wiki
