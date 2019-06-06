@@ -72,4 +72,4 @@ expr<->
 
 ```
 
-Now, We can optimize this new expression as it has only tensor terminals. It we evaluate this `modified_expr`, We can get the result in this case a tensor of extent `{5,1}` and content filled with `-21` (tested in clang-8.0.0)
+Now, We can optimize this new expression as it has only tensor terminals. If we evaluate this `modified_expr`, We can get the result in this case a tensor of extent `{5,1}` and content filled with `-21` (tested in clang-8.0.0)
