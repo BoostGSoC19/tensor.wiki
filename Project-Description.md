@@ -27,8 +27,8 @@ Each Phase involves 3 Subworks, `coding`,  `documenting` and `testing`. The work
 
 | Phase | Work  |   Deadline    |
 |:-----:|:-----:|:-------------:|
-|   1   |  Adding static extents and static strides     | 25 June, 2019 |
-|   2   |  Adding Storage Types     | 22 July 2019  |
+|   1   |  For this period I will be designing and implementing static strides and static extents     | 25 June, 2019 |
+|   2   |  For this period I will be designing standard interface for Sparse, Band and Dense Tensor with the implementation of Map based storage     | 22 July 2019  |
 |   3   |  Integrating static extents, static strides, Storage Types and implementing Devices with Ashar   |19 August 2019 |
 
 Each Phase involves 3 Subworks, `coding`,  `documenting` and `testing`. The work of each phase is furthur divided into those sub-sections.
