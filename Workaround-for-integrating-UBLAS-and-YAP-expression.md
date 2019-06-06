@@ -72,4 +72,9 @@ expr<->
 
 ```
 
-Now, We can optimize this new expression as it has only tensor terminals. If we evaluate this `modified_expr`, We can get the result in this case a tensor of extent `{5,1}` and content filled with `-21` (tested in clang-8.0.0)
+Now, We can optimize this new expression as it has only tensor terminals. If we evaluate this `modified_expr`, We can get the result, in this case, a tensor of extent `{5,1}` and content filled with `-21` (tested in clang-8.0.0)
+
+> **NOTE:** Due to some issues with GCC-8, the above method to build a `mix_expr` results in a wrong expression building. Please instead build a mix-expression in-one line. Such as:
+> ```cpp
+>   auto mix_expr = s - a + m1 + 3*m2 - (4*v1 + v2);
+> ```
