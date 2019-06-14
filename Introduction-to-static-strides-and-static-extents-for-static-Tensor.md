@@ -34,7 +34,7 @@ struct stride_type; // selects if you want to use basic_strides or static_stride
 ```cpp
 /**
 * ....
-* @tparam E type of basic_extents or static_extents defaulted to shape<dynamic_rank>
+* @tparam E type of basic_extents or static_extents defaults to shape<dynamic_rank>
 * ....
 */
 template<class T, class E, class F, class A>
