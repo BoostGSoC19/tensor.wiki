@@ -11,10 +11,10 @@
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
-  * [Documentation](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Documentation) 
+* Documentation
+  * [What's new in New Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/What's-new-in-New-Expression-Templates)
 * Discussions
   * [Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
-  * [What's new in new Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/New-yap-expr-template)
 
 ### Amit's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
