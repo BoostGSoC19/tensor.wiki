@@ -29,7 +29,7 @@ template <class E, class Layout>
 struct stride_type; // selects if you want to use basic_strides or static_strides 
 ```
 
-## New `tensor` class
+## Updated `tensor` class
 
 ```cpp
 /**
