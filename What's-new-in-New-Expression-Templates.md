@@ -1,8 +1,8 @@
-### What's new in Tensor Expression Templates?
+## What's new in Tensor Expression Templates?
 
 The new expression templates that we have opted to use is based on the library called [Boost.YAP](https://www.boost.org/doc/libs/1_70_0/doc/html/yap.html). Making this switch from traditional uBLAS expression template to YAP expression template has many benefits, starting with ease of maintainability to flexibility and robustness of the YAP expression templates. Before we start to discuss the new things and capabilities that have been introduced, Let's quickly have a look at how YAP expression are represented and works.
 
-#### YAP Expression
+### YAP Expression
 
 Every YAP expression is not type strict rather concept strict. This implies that any class or structure that follows the YAP concept can be treated as a YAP expression. The most simple YAP expression can be:
 
@@ -16,7 +16,7 @@ struct simple_yap_expr{
 
 Template parameters `expr_kind` defines the type of operation and `Tuple` is a [Boost.hana](https://www.boost.org/doc/libs/1_61_0/libs/hana/doc/html/index.html) tuple that stores possibly other YAP expressions. These `hana` expressions are the operands and `expr_kind` is the operator.  For more and more information please check [Boost.YAP Documentations](https://www.boost.org/doc/libs/1_70_0/doc/html/boost_yap/manual.html#boost_yap.manual.an_expression_template_primer).
 
-#### The New `tensor_expression`
+### The New `tensor_expression`
 
 I have replaced the old `boost::numeric::ublas::tensor_expression` with a new expression template in `boost::numeric::ublas::detail::tensor_expression`. A minimalist overview of the expression class is as follows:
 
@@ -47,7 +47,7 @@ All these operator are overloaded with anything including custom scalar types, p
 
 
 
-#### Behaviour of `tensor_expression`
+### Behaviour of `tensor_expression`
 
 The new expression template, closely mimics the standard behaviour of integral and type promotions. A simple way to think about this that any expression expands to its true form. Let me give an Example:
 
@@ -131,7 +131,7 @@ It is due to this reason that all the values in the tensor `res` is 0.
 
 
 
-##### Handling Logical Expressions
+#### Handling Logical Expressions
 
 Logical Expression are those expressions that have at-lease one logical lazy operator in them. Say
 
@@ -157,13 +157,13 @@ if(t1 + t2){ // throws std::runtime_error. Cannot convert to boolean.
 
 
 
-#### How expression operands are treated?
+### How expression operands are treated?
 
 Please see [this](https://www.boost.org/doc/libs/1_70_0/doc/html/boost_yap/manual.html#boost_yap.manual.how_expression_operands_are_treated) for more information about how the expression operands are treated in Boost.YAP. In short, the operands are moved if they are r-value or a reference (possibly constant) otherwise. Capturing l-values without constant-ness is useful for transforms that may modify the terminal nodes or operands. Although I am capturing them by constant references to be on safe side.
 
 
 
-#### Integration with Matrix and Vectors
+### Integration with Matrix and Vectors
 
 We have all the operator overload for a `vector` & `tensor_expression` and `matrix` & `tensor_expression`. If any expression contains at-least one tensor. The expression is a `tensor_expression`.  We wrap the matrix and vector into the terminal node of the expression.
 
@@ -192,7 +192,7 @@ Notice how, we have captured the matrix into the terminal node in the YAP expres
 
 
 
-#### Integration with Matrix and Vector Expression
+### Integration with Matrix and Vector Expression
 
 The `tensor_expression` is fully compatible and works even with uBLAS matrix and vector expressions. We have transform that acts a intermediate between two expressions. Let's say with following code:
 
