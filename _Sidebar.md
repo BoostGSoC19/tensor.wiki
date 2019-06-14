@@ -14,7 +14,7 @@
   * [Documentation](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Documentation) 
 * Discussions
   * [Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
-  * [Workaround for UBLAS and YAP expression integration](https://github.com/BoostGSoC19/tensor/wiki/Workaround-for-integrating-UBLAS-and-YAP-expression)
+  * [What's new in new Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/New-yap-expr-template)
 
 ### Amit's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
