@@ -148,7 +148,7 @@ template<ptrdiff_t R, ptrdiff_t... E>
 using shape; // selects if you want to use basic_extents or static_extents 
 ```
 
-2. **`static_strides`**
+3. **`static_strides`**
 
 It helps you to create strides at compile using `static_extents`
 
