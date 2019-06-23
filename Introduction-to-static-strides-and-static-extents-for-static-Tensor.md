@@ -155,8 +155,6 @@ private:
   using impl = detail::basic_extents_impl<0, detail::make_basic_shape_t<R, E...>>;
 }
 
-template<ptrdiff_t R, ptrdiff_t... E>
-using shape; // selects if you want to use basic_extents or static_extents 
 ```
 
 * Different Types of Extents
