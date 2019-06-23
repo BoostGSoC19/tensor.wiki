@@ -72,11 +72,6 @@ struct basic_extents_impl{
 
   constexpr auto size() const noexcept;
 
-  template <typename IndexType, typename... Args>
-  constexpr bool in_bounds(IndexType const &idx, Args... args) const noexcept;
-
-  constexpr bool in_bounds() const noexcept;
-
   constexpr basic_extents_impl();
   constexpr basic_extents_impl(basic_extents_impl const &other);
   constexpr basic_extents_impl& operator=(basic_extents_impl const &other);
@@ -163,6 +158,11 @@ private:
 template<ptrdiff_t R, ptrdiff_t... E>
 using shape; // selects if you want to use basic_extents or static_extents 
 ```
+
+* Different Types of Extents
+  * `static_extents</*extents*/>` => static rank and static extents
+  * `dynamic_extents</*Rank*/>` => static rank and dynamic extents
+  * `dynamic_extents<>` => dynamic rank and dynamic extents
 
 3. **`static_strides`**
 
