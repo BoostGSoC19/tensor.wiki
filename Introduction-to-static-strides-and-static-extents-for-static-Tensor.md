@@ -5,6 +5,38 @@ Introduction to `static strides` and `static extents` is one step closer to maki
 First Cem Bassoy and I decided to integrate kokkos [mdspan](https://github.com/kokkos/array_ref/blob/master/reference/include/detail/mdspan_helper) but the problem with this implementation is that it is made with keeping array in mind so it was very difficult to integrate with Tensor. To
 get rid of the problems I implemented the whole static strides and static extents from ground up for keeping tensor in mind.
 
+**Problems with Kokkos midspan**
+
+1. You cannot create extents with specific size but you have to provide extents which made the construction of 
+static rank but dynamic extents impossible.
+i.e `extents<2,3,4,5>`, `extents<2,dynamic_extent,4,5>`
+
+`extents<5>` extents of size 5 is not possible
+
+2. Few unnecessary functions and data members related to arrays or not related to tensor.
+i.e `static_extent(int)`, `struct mdspan_prop`, etc
+
+3. Unnecessary code which was not related to tensor such as props, etc.
+i.e `struct slices_impl`, `struct mdspan_prop`, etc
+
+**How I mitigated the Problems**
+
+1. Problem related to static rank and dynamic extents, I created shape_helper similar to `std::index_sequence` which creates the sequence and fills the repeated sequence of -1 with specific size into `basic_extents_impl`,
+so now it's possible to specify size at compile time.
+
+i.e 
+
+```cpp
+
+auto s1 = make_basic_shape_t<5>{};// basic_shape<-1,-1,-1,-1,-1>
+auto s2 = make_basic_shape_t<3,1,2,3>{};// basic_shape<1,2,3>
+
+```
+
+2. Second problem was easily mitigated as I removed the unused methods and data members
+
+3. For third problem I chose only `extents_impl`, `layout_right` and `layout_left` but modified them according to the needs of tensor
+ 
 ## New To Tensor
 1. **`extents_helper`**
 
@@ -90,10 +122,6 @@ struct static_extents{
 
   constexpr auto at(size_type k) const;
 
-  constexpr auto product(size_type k) const noexcept;
-
-  constexpr auto product() const noexcept;
-
   constexpr static_extents();
 
   constexpr static_extents(static_extents const &other);
@@ -110,14 +138,6 @@ struct static_extents{
   template <class I, std::enable_if_t<detail::is_iterator<I>::value, int> = 0>
   constexpr static_extents(I begin, I end);
 
-  constexpr bool is_scalar() const noexcept;
-
-  constexpr bool is_vector() const noexcept;
-
-  constexpr bool is_matrix() const noexcept;
-
-  constexpr bool is_tensor() const noexcept;
-
   auto to_vector() const;
 
   auto base() const;
@@ -128,15 +148,11 @@ struct static_extents{
 
   constexpr auto empty() const noexcept;
 
-  constexpr bool valid() const noexcept;
-
   template <ptrdiff_t rhs_dims, ptrdiff_t... rhs>
   constexpr auto operator==(static_extents<int_type,rhs_dims, rhs...> const &other) const;
 
   template <ptrdiff_t rhs_dims, ptrdiff_t... rhs>
   constexpr auto operator!=(static_extents<int_type,rhs_dims, rhs...> const &other) const;
-
-  auto squeeze() const noexcept;
 
   ~static_extents();
 
@@ -235,7 +251,12 @@ class tensor;
 
 ```cpp
 auto t1 = tensor<int>{}; // tensor with dynamic extents and dynamic strides
-auto t2 = tensor<int,shape<4>>{1,2,3,4}; // tensor with static rank but dynamic extents and static_strides
-auto t3 = tensor<int,shape<4,1,dynamic_extent,dynamic_extent,4>>{2,3}; // tensor with static rank, mix of dynamic extents and static extents and static strides
-auto t3 = tensor<int,shape<4,1,2,3,4>>{}; // tensor with static_rank, static extents and static_strides
+
+auto t2 = tensor<int,dynamic_extents<4>>{dynamic_shape<4>{1,2,3,4}}; // tensor with static rank but dynamic extents and static_strides
+
+auto t3 = tensor{dynamic_extents<4>{1,2,3,4},4}; //same as above but with deduction guide
+
+auto t4 = tensor<int,static_extents<1,2,3,4>>{}; // tensor with static rank, static extents and static strides
+
+auto t5 = tensor{shape<4,1,2,3,4>{)}; // if you don't pass second parameter the type will be of float and also using deduction guide
 ```
