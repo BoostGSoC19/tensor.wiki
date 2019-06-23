@@ -25,5 +25,7 @@
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits/framework)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:framework)
   * [Documentation](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Documentation)
+* Documentation
+  * [Static Extents and Static Strides](https://github.com/BoostGSoC19/tensor/wiki/Introduction-to-static-strides-and-static-extents-for-static-Tensor)
 * Discussions
   * [Adding Design Policy and Design Improvements](https://github.com/BoostGSoC19/tensor/wiki/Adding-Design-Policy-and-Improving-design)
