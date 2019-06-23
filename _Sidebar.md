@@ -15,6 +15,8 @@
   * [What's new in New Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/What's-new-in-New-Expression-Templates)
 * Discussions
   * [Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
+* Examples
+  * [YAP Expression Examples](https://github.com/BoostGSoC19/tensor/wiki/YAP-Expression-Examples)
 
 ### Amit's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
