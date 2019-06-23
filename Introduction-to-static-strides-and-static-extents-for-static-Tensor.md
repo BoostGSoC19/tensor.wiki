@@ -43,7 +43,7 @@ auto s2 = make_basic_shape_t<3,1,2,3>{};// basic_shape<1,2,3>
 It is in detail namespace of ublas and it is an engine for static extents as it has all the logic. It decides how
 to create the extents with the given parameter pack
 
-**Specification for `extents_helper`**
+**Specification**
 
 ```cpp
 
@@ -94,7 +94,7 @@ struct basic_extents_impl{
 
 It helps you to create extents at compile and runtime as you can create whole extents at compile time or create extents at runtime or mix of both but with compile time rank so you cannot change the rank afterwards if you want dynamic rank then choose `basic_extents`. 
 
-**Specification for `static_extents`**
+**Specification**
 
 ```cpp
 template<classT, ptrdiff_t R, ptrdiff_t ...E>
@@ -166,7 +166,7 @@ private:
 
 It helps you to create strides at compile using `static_extents`
 
-**Specification for `static_strides`**
+**Specification**
 
 ```cpp
 
