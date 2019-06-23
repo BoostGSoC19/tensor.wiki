@@ -38,7 +38,7 @@ auto s2 = make_basic_shape_t<3,1,2,3>{};// basic_shape<1,2,3>
 3. For third problem I chose only `extents_impl`, `layout_right` and `layout_left` but modified them according to the needs of tensor
  
 ## New To Tensor
-1. **`extents_helper`**
+1. **`basic_extents_impl`**
 
 It is in detail namespace of ublas and it is an engine for static extents as it has all the logic. It decides how
 to create the extents with the given parameter pack
