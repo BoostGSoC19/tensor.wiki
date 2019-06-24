@@ -99,35 +99,10 @@ float b = 4 + 4.2; // b is 8.2
 
 We everywhere follow this rule, Actually, it is the default behavior of overloads of `Boost.YAP` and putting any restrictions is just a lot of work.
 
-Another example of such default behaviour is as follow:
-
-```cpp
-tensor<int> t1{shape{4, 4}, 4};
-tensor<float> t2{shape{4, 4}, 4.2};
-
-auto expr = ((t1 + t2) == (t1 + t2) > 5); // Possibly Ill-formed, Yet evaluatable
-
-tensor<int> res = expr;
-
-std::cout<<res.at(0)<<"\n"; // prints 0
-```
-
-If we expand how the expression is evaluated. We see the following:
-
-```cpp
-int a = ((4 + 4.2) == (4 + 4.2) > 5);
-
-/*
- * a = ((8.2) == (8.2) > 5);
- * since operator > has more precedence over ==
- * a = ((8.2) == 1); // true decays to 1;
- * a = 0
- */
-```
-
-It is due to this reason that all the values in the tensor `res` is 0.
 
 > Initially all these behavior may seem like something that promote bugs. In reality, an numeric computation library must follow the standard rules for numeric in computing. It is all dependent on the end-user how they use these freedoms.
+
+> **NOTE: If a logical expression contains more than 1 logical operands a runtime exception is thrown**
 
 
 
