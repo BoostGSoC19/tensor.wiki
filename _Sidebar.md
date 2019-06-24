@@ -29,3 +29,5 @@
   * [Static Extents and Static Strides](https://github.com/BoostGSoC19/tensor/wiki/Introduction-to-static-strides-and-static-extents-for-static-Tensor)
 * Discussions
   * [Adding Design Policy and Design Improvements](https://github.com/BoostGSoC19/tensor/wiki/Adding-Design-Policy-and-Improving-design)
+* Example Code
+  * [Static Extents and Static Stride](https://github.com/BoostGSoC19/tensor/wiki/Example-Code-for-static-extents-and-static-strides)
