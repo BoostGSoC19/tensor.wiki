@@ -12,6 +12,11 @@
 
     auto t8 = tensor<float,dynamic_extents<>,first_order,std::vector<float>>{1,2,3,4};
     auto t9 = tensor<float,static_extents<1,2,3,4>,first_order,std::array<float,24>>();
+    
+    auto t10 = tensor{static_extents<1,2,3,4>{}};// using deduction guide tensor of type float
+    auto t11 = tensor{dynamic_extents<>{1,2,3,4}};// using deduction guide tensor of type float
+    auto t12 = tensor{dynamic_extents<4>{1,2,3,4}};// using deduction guide tensor of type float
+    auto t13 = tensor{dynamic_extents<>{},1};// using deduction guide tensor of type int
 ```
 
 # Operation on Extents
