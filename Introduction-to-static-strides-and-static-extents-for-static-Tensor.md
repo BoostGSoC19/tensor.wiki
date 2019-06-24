@@ -1,6 +1,6 @@
 # Abstract
 
-Introduction to `static strides` and `static extents` is one step closer to making static Tensor which will make Tensor more efficient. 
+Introduction to `static strides` and `static extents` is one step closer to making static Tensor which will make Tensor more efficient.
 
 First Cem Bassoy and I decided to integrate kokkos [mdspan](https://github.com/kokkos/array_ref/blob/master/reference/include/detail/mdspan_helper) but the problem with this implementation is that it is made with keeping array in mind so it was very difficult to integrate with Tensor. To
 get rid of the problems I implemented the whole static strides and static extents from ground up for keeping tensor in mind.
@@ -37,6 +37,37 @@ auto s2 = make_basic_shape_t<3,1,2,3>{};// basic_shape<1,2,3>
 
 3. For third problem I chose only `extents_impl`, `layout_right` and `layout_left` but modified them according to the needs of tensor
  
+
+# Changes
+
+* Removed the functions from current extents and made them free functions
+  * `valid`
+  * `is_scalar`
+  * `is_vector`
+  * `is_matrix`
+  * `is_tensor`
+  * `squeeze`
+  * `product`
+
+So now if you want to use them you have to write `your_function(pass_extents)`
+
+i.e `is_scalar(/*Extents*/)`
+
+* Added the support for `static_extents` and `static_strides` in `functions.hpp` and few other headers
+
+* Few new headers
+  * [`static_extents.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/static_extents.hpp)
+  * [`static_strides.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/static_strides.hpp)
+  * `dynamic_strides.hpp` this header contains `basic_extents`
+  * `dynamic_extents.hpp` this header contains `basic_strides`
+  * [`extents_functions.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/extents_functions.hpp)
+  * [`extents_helper.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/extents_helper.hpp)
+  * [`shape_helper.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/shape_helper.hpp)
+
+If you want use both static and dynamic extents use header [`extents.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/extents.hpp)
+
+Similarly if you want use both static and dynamic strides use header [`strides.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/strides.hpp)
+
 ## New To Tensor
 1. **`basic_extents_impl`**
 
@@ -64,9 +95,9 @@ struct basic_extents_impl{
 
   constexpr auto operator[](int) const noexcept;
 
-  constexpr auto product(int) const noexcept;
+  constexpr auto product(int) const noexcept;  // different then normal product in extents_functions.hpp
 
-  constexpr auto product() const noexcept;
+  constexpr auto product() const noexcept;  // different then normal product in extents_functions.hpp
 
   constexpr auto empty() const noexcept;
 
@@ -193,7 +224,7 @@ struct static_strides{
 
   constexpr auto extent(int k) const noexcept;
 
-  constexpr auto product(int k) const noexcept;
+  constexpr auto product(int k) const noexcept; // different then normal product in extents_functions.hpp
 
   constexpr static_strides() noexcept;
 
