@@ -6,9 +6,10 @@ The current implementation of tensor doesn't support the Sparse and Band tensor 
 customisation points which help the user to choose his data structure for storing tensor and at the end I will be creating the device api for tensor so that anyone can provide the kernel or select the execution policy for the tensor operation.
 
 # Tasks
-1. basic_shape
-2. extents_impl
-3. extents ( static and dynamic )
+1. [basic_shape](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/shape_helper.hpp)
+2. [basic_extents_impl](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/extents_helper.hpp)
+3. extents ( [static](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/static_extents.hpp) and dynamic )
+3. strides ( [static](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/static_strides.hpp) and dynamic )
 4. Sparse and Band Utility
 5. Implementing sparse_map
 6. Dense Utility
