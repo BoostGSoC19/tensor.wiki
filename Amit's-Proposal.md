@@ -44,10 +44,10 @@ There are 3 cases which arise due to static and dynamic extents
 ```shape_t``` is a way to define all three way
 Example code :-
 ```cpp
-auto e = shape_t<4,1,2,3,4>(); // static rank and static extents
-auto f = shape_t<4>(1,2,3,4); // static rank and dynamic extents
-auto f2= shape_t<4,1,dynamic_extent,dynamic_extent,4>(2,3); // static rank and dynamic extents
-auto g = shape_t<dynamic_shape>{1,2,3,4}; // dynamic rank and dynamic extents
+auto e = static_extents<1,2,3,4>{}; // static rank and static extents
+auto f1 = dynamic_extents<4>(1,2,3,4); // static rank and dynamic extents
+auto f2 = static_extents<4>(1,2,3,4); // static rank and dynamic extents
+auto g = dynamic_extents<>{1,2,3,4}; // dynamic rank and dynamic extents
 ```
 
 **Static Stride**
