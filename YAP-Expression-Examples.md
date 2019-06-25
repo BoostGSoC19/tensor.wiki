@@ -125,7 +125,7 @@ A Complete set of operator overloads are as follow:
 >
 > *Anything* in the above table means anything that has an overload of that operator for tensor. It could include matrix expression, vector expression or scalars. 
 
-All of the above operators are lazy except for assignment operators. Also You will not find code for the above overloads as they are done using [Boost.YAP macros](https://www.boost.org/doc/libs/1_70_0/doc/html/boost_yap/manual.html#boost_yap.manual.operator_macros) . More information about the behaviour of the lazy relational operator could be found below. 
+All of the above operators are lazy except for assignment operators. Also, You will not find the code for the above overloads as they are done using [Boost.YAP macros](https://www.boost.org/doc/libs/1_70_0/doc/html/boost_yap/manual.html#boost_yap.manual.operator_macros) . More information about the behaviour of the lazy relational operator could be found below. 
 
 #### Behaviour of Lazy Relational Operator
 
@@ -149,7 +149,7 @@ expr<==>
 	term<tensor<int> &>
 ```
 
-So, we built expression and did not evaluated the result. So, how do we evaluate the result?
+So, we built expression and did not evaluate the result. So, how do we evaluate the result?
 
 ```cpp
 bool b = expr; // implictly evaluates to a bool
@@ -162,7 +162,7 @@ BOOST_CHECK(expr); // Error at compile time.
 BOOST_CHECK((bool)(expr)); // This works
 ```
 
-> **WARNING** Casting is required when implicit casting is not performed by compiler but bool is expected
+> **WARNING** Casting is required when implicit casting is not performed by the compiler but bool is expected
 
 
 
@@ -178,7 +178,7 @@ else:
     return true
 ```
 
-> Due to same reason, If an expression has more than one relational operators or does not have any relational operator a runtime error is thrown if you try to convert in into a bool.
+> Due to the same reason, If an expression has more than one relational operators or does not have any relational operator a runtime error is thrown if you try to convert in into a bool.
 
 
 
@@ -205,6 +205,6 @@ std::cout<<"\n"<<(bool)(a==b);
 false  
 ```
 
-See this produces a element-wise compared and resulted tensor also, casting it to a bool produces a false result as expected. This behaviour is required for some application and also it can be used to find index at which predicate are failing.
+See this produces an element-wise compared and resulted tensor also, casting it to a bool produces a false result as expected. This behaviour is required for some application and also it can be used to find index at which predicate are failing.
 
-This was not possible in the older implementation of the expression templates of tensor.
+This was not possible in the older implementation of the expression templates of the tensor.
