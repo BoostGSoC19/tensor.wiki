@@ -1,3 +1,6 @@
+
+
+
 # Abstract
 
 Introduction to `static strides` and `static extents` is one step closer to making static Tensor which will make Tensor more efficient.
@@ -5,7 +8,7 @@ Introduction to `static strides` and `static extents` is one step closer to maki
 First Cem Bassoy and I decided to integrate kokkos [mdspan](https://github.com/kokkos/array_ref/blob/master/reference/include/detail/mdspan_helper) but the problem with this implementation is that it is made with keeping array in mind so it was very difficult to integrate with Tensor. To
 get rid of the problems I implemented the whole static strides and static extents from ground up for keeping tensor in mind.
 
-**Problems with Kokkos midspan**
+**Problems with Kokkos mdspan**
 
 1. You cannot create extents with specific size but you have to provide extents which made the construction of 
 static rank but dynamic extents impossible.
@@ -74,119 +77,119 @@ Similarly if you want use both static and dynamic strides use header [`strides.h
 It is in detail namespace of ublas and it is an engine for static extents as it has all the logic. It decides how
 to create the extents with the given parameter pack
 
-**Specification**
+**Template Parameter**
 
-```cpp
+|  Parameter | Description |
+| --- | :--- |
+|  `R` | Rank of the Extents |
+|  `S` | Takes type basic_shape containing extents |
 
-template <ptrdiff_t R, class S> 
-struct basic_extents_impl{
+**Data Member**
 
-  static constexpr ptrdiff_t Rank = 0;
+|  Member | Description | Default |
+| --- | :--- | --- |
+|  `Rank` | Static constexpr member contains rank | For empty basic_shape it has value of 0 |
+|  `DynamicRank` | Static constexpr member contains dynamic rank | For empty basic_shape it has value of 0 |
+|  `IsDynamic` | Static constexpr member checks if it is dynamic or not | For empty basic_shape it is false |
+|  `N` | Static constexpr member contains extent | For empty basic_shape it is 1 |
 
-  static constexpr ptrdiff_t DynamicRank;
+**Member Functions**
 
-  static constexpr bool IsDynamic;
+* #### Construction
 
-  static constexpr ptrdiff_t N; //For static extent
-  //        OR
-  ptrdiff_t N; // For dynamic extent
+|  Member Functions | Description |
+| --- | :--- |
+|  `basic_extents_impl()` | Default constructor |
+|  `basic_extents_impl(basic_extents_impl const &)` | Default copy constructor and copy assignment |
+|  `basic_extents_impl(std::initializer_list)` | Construction using initializer_list for dynamic extents |
+|  `basic_extents_impl(Iterator, Iterator, iterator_tag)` | Construction using Iteraor for dynamic extents only with value type of integral | 
 
-  constexpr auto at(int) const noexcept;
+* #### Element access
 
-  constexpr auto operator[](int) const noexcept;
+|  Member Functions | Description |
+| --- | :--- |
+|  `ptrdiff_t at(int k)` | Returns the extents at position k |
+|  `ptrdiff_t operator[](int k)` | Returns the extents at position k |
 
-  constexpr auto product(int) const noexcept;  // different then normal product in extents_functions.hpp
+* #### Capacity
 
-  constexpr auto product() const noexcept;  // different then normal product in extents_functions.hpp
+|  Member Functions | Description | Default |
+| --- | :--- | --- |
+|  `bool empty()` | Returns true if empty else false |  |
+|  `size_t size()` | Returns number of extents or rank |  |
+|  `ptrdiff_t product(int k)` | Returns product from starting k to the end | Returns 1 for empty basic_shape |
+|  `ptrdiff_t product()` | Returns product of extents | Returns 1 for empty basic_shape |
 
-  constexpr auto empty() const noexcept;
-
-  constexpr auto size() const noexcept;
-
-  constexpr basic_extents_impl();
-  constexpr basic_extents_impl(basic_extents_impl const &other);
-  constexpr basic_extents_impl& operator=(basic_extents_impl const &other);
-
-  template <typename IndexType>
-  explicit constexpr basic_extents_impl(std::initializer_list<IndexType> li);
-
-  template <typename Iterator>
-  constexpr basic_extents_impl(Iterator, Iterator,iterator_tag);
-
-  template <typename Iterator>
-  basic_extents_impl(Iterator, Iterator, invalid_iterator_tag);
-
-  ~basic_extents_impl() = default;
-
-};
-
-```
 2. **`static_extents`**
 
 It helps you to create extents at compile and runtime as you can create whole extents at compile time or create extents at runtime or mix of both but with compile time rank so you cannot change the rank afterwards if you want dynamic rank then choose `basic_extents`. 
 
-**Specification**
+**Public base class**
+`basic_extents_impl<0, make_basic_shape_t<R, E...>>`
 
-```cpp
-template<classT, ptrdiff_t R, ptrdiff_t ...E>
-struct static_extents{
-  using base_type = std::vector<int_type>;
-  using value_type = typename base_type::value_type;
-  using const_reference = typename base_type::const_reference;
-  using reference = typename base_type::reference;
-  using const_pointer = typename base_type::const_pointer;
-  using const_iterator = typename base_type::const_iterator;
-  using size_type = std::size_t;
+**Template Parameter**
 
-  template <class Extents, class Layout> 
-  friend struct static_strides;
+|  Parameter | Description |
+| --- | :--- |
+|  `int_type` | Extents type |
+|  `E` | Parameter pack containing extents and Rank|
 
-  static constexpr auto size() noexcept;
-  static constexpr auto rank() noexcept;
+**Member Types**
 
-  static constexpr auto dynamic_rank() noexcept;
+|  Member type | Description |
+| --- | --- |
+|  `base_type` | Type alias of `std::vector<int_type>` |
+|  `array_type` | Type alias of `std::array<int_type,R>` |
+|  `value_type` | Type of int_type |
+|  `const_reference` | Constant reference  type base_type |
+|  `reference` | Reference type base_type |
+|  `const_pointer` | Constant reference  type base_type |
+|  `const_iterator` | Constant RandomAccessIterator  type base_type |
+|  `size_type` | `std::size_t` |
 
-  constexpr auto at(size_type k) const;
 
-  constexpr static_extents();
+**Member Functions**
 
-  constexpr static_extents(static_extents const &other);
+* #### Construction
 
-  constexpr static_extents &operator=(static_extents const &other);
+|  Member Functions | Description |
+| --- | :--- |
+|  `basic_extents()` | Default constructor |
+|  `basic_extents(basic_extents const &)` | Default copy constructor and copy assignment |
+|  `basic_extents(value_type extent,IndexType... DynamicExtents)` | Construction using parameter pack containing extents for dynamic extents |
+|  `basic_extents(Iterator begin, Iterator end)` | Construction using Iteraor for dynamic extents only with value type of integral | 
 
-  constexpr void set_dynamic_N(static_extents const& e);
+* #### Element access
 
-  template <class... IndexType>
-  constexpr static_extents(IndexType... DynamicExtents);
+|  Member Functions | Description |
+| --- | :--- |
+|  `ptrdiff_t at(int k)` | Returns the extents at position k |
+|  `ptrdiff_t operator[](int k)` | Returns the extents at position k |
 
-  constexpr static_extents(base_type const& b);
+* #### Capacity
 
-  template <class I, std::enable_if_t<detail::is_iterator<I>::value, int> = 0>
-  constexpr static_extents(I begin, I end);
+|  Member Functions | Description |
+| --- | :--- |
+|  `bool empty()` | Returns true if empty else false |
+|  `size_t size()` | Returns number of extents or rank |
+|  `ptrdiff_t dynamic_rank()` | Returns number of dynamic extents or dynamic rank
+|`array_type to_array()`| Returns array containing extents|
+|`base_type to_vector()`| Returns vector containing extents|
+|`base_type base()`| Returns vector containing extents|
+|`base_type to_dynamic_extents()`| Returns dynamic_extents|
 
-  auto to_vector() const;
+* #### Type Trait
 
-  auto base() const;
+|  Type Trait | Description | Template Parameter|
+| --- | --- | --- |
+|  `template<ptrdiff_t... E> struct  dynamic_extents_impl` | Type trait for selecting either `basic_static_extents` with dynamic extents or `basic_extents`| `E` parameter pack containing extents|
 
-  constexpr auto to_array() const;
+* #### Alias templates
 
-  auto to_dynamic_extents() const;
-
-  constexpr auto empty() const noexcept;
-
-  template <ptrdiff_t rhs_dims, ptrdiff_t... rhs>
-  constexpr auto operator==(static_extents<int_type,rhs_dims, rhs...> const &other) const;
-
-  template <ptrdiff_t rhs_dims, ptrdiff_t... rhs>
-  constexpr auto operator!=(static_extents<int_type,rhs_dims, rhs...> const &other) const;
-
-  ~static_extents();
-
-private:
-  using impl = detail::basic_extents_impl<0, detail::make_basic_shape_t<R, E...>>;
-}
-
-```
+|  Alias template | Description |
+| --- | --- |
+|  `template<ptrdiff_t...E> static_extents = basic_static_extents<std::size_t,sizeof...(E),E...>` | Type of basic_static_extents with int_type of std::size_t |
+|  `template<ptrdiff_t...E> dynamic_extents = typename detail::dynamic_extents_impl<E...>::type` | Type of basic_static_extents with int_type of std::size_t and dynamic extents and static rank or dynamic rank |
 
 * Different Types of Extents
   * `static_extents</*extents*/>` => static rank and static extents
@@ -197,71 +200,73 @@ private:
 
 It helps you to create strides at compile using `static_extents`
 
-**Specification**
+**Public base class**
+`basic_static_extents<T, R, Extents...>`
 
-```cpp
+**Template Parameter**
 
-template <class ExtentType, class Layout> 
-struct static_strides{
+|  Parameter | Description |
+| --- | :--- |
+|  `T` | Extents type |
+|  `R` | Rank of extents |
+|  `Layout` | Layout of strides |
+|  `Extents` | Parameter pack containing extents and Rank|
 
-  using extents_type = static_extents<T, R, Extents...>;
-  using base_type = std::vector<T>;
-  using layout_type = last_order;
-  using value_type = typename base_type::value_type;
-  using reference = typename base_type::reference;
-  using const_reference = typename base_type::const_reference;
-  using size_type = typename base_type::size_type;
-  using const_pointer = typename base_type::const_pointer;
-  using const_iterator = typename base_type::const_iterator;
+**Member Types**
 
-  constexpr auto at(int k) const ;
-
-  constexpr auto operator[](int k) const;
-
-  constexpr auto rank() const noexcept;
-
-  constexpr auto size() const noexcept;
-
-  constexpr auto extent(int k) const noexcept;
-
-  constexpr auto product(int k) const noexcept; // different then normal product in extents_functions.hpp
-
-  constexpr static_strides() noexcept;
-
-  constexpr static_strides(extents_type const &e) noexcept;
+|  Member type | Description |
+| --- | --- |
+|  `extents_type` | Type alias of `basic_static_extents<T, R, Extents...>`|
+|  `base_type` | Type alias of `std::vector<int_type>` |
+|  `layout_type` | Type alias of `Layout` either first_order or last_order |
+|  `value_type` | Type of int_type |
+|  `const_reference` | Constant reference  type base_type |
+|  `reference` | Reference type base_type |
+|  `const_pointer` | Constant reference  type base_type |
+|  `const_iterator` | Constant RandomAccessIterator  type base_type |
+|  `size_type` | `std::size_t` |
 
 
-  constexpr static_strides(static_strides const &other) noexcept;
+**Member Functions**
 
-  constexpr static_strides & operator=(static_strides const &other) noexcept;
+* #### Construction
 
-  template <class... IndexType>
-  explicit constexpr static_strides(value_type extent,IndexType... DynamicExtents) noexcept;
+|  Member Functions | Description |
+| --- | :--- |
+|  `static_strides()` | Default constructor |
+|  `static_strides(static_strides const &)` | Default copy constructor and copy assignment |
+|  `static_strides(value_type extent,IndexType... DynamicExtents)` | Construction using parameter pack containing extents for dynamic extents |
+|  `static_strides(Iterator begin, Iterator end)` | Construction using Iteraor for dynamic extents only with value type of integral | 
 
-  template <class Iterator, class = class std::enable_if<std::is_same<
-                                detail::iterator_tag_t<Iterator>,
-                                class detail::iterator_tag>::value>::type>
-  constexpr static_strides(Iterator begin, Iterator end, detail::iterator_tag) noexcept;
+* #### Element access
 
-  constexpr auto stride(int k) const;
+|  Member Functions | Description |
+| --- | :--- |
+|  `ptrdiff_t at(int k)` | Returns the stride at position k |
+|  `ptrdiff_t operator[](int k)` | Returns the stride at position k |
+|  `ptrdiff_t extents(int k)` | Returns the extent at position k |
+|  `ptrdiff_t stride(int k)` | Returns the stride at position k |
 
-  auto base() const;
+* #### Capacity
 
-private:
-  template <class E>
-  static constexpr auto access(E const &, value_type sum) noexcept;
+|  Member Functions | Description |
+| --- | :--- |
+|  `bool empty()` | Returns true if empty else false |
+|  `size_t size()` | Returns size of strides |
+|`base_type base()`| Returns vector containing strides|
 
-  template <class E, class... IndexType>
-  static constexpr auto access(E const &e, value_type sum, value_type i_el,
-                               IndexType const &... idxs) noexcept;
+* #### Type Trait
 
-  using impl = typename extents_type::impl;
+|  Type Trait | Description | Template Parameter|
+| --- | --- | --- |
+|  `template <class E, class Layout> struct  stride_type` | Type trait for selecting static_strides or basic_stride based on the type of extents| `E` type of extents either `basic_extents` or `basic_static_extents` and  `Layout` of either `first_order` or `last_order`|
 
-};
+* #### Alias templates
 
-template <class E, class Layout> 
-struct stride_type; // selects if you want to use basic_strides or static_strides 
-```
+|  Alias template | Description |
+| --- | --- |
+|  `template <class E, class Layout> using  stride_t  =  typename  stride_type<E, Layout>::type` | Type alias of `stride_type<E,Layout>::type`|
+
 
 ## Updated `tensor` class
 
