@@ -1,4 +1,4 @@
-In this wiki I would like to discuss the approach that I should make to optimize an expression using YAP transforms. First let me describe the two ways to optimize the expression:
+In this wiki, I would like to discuss the approach that I should make to optimize an expression using YAP transforms. First, let me describe the two ways to optimize the expression:
 
 - Lazy optimization
 - Eager Optimization
@@ -42,7 +42,7 @@ expr<+>
 	term<int &>=[2]
 ```
 
-When we evaluate this yap expression we get 5 as result the value of 2th index in the resultant tensor.
+When we evaluate this yap expression we get 5, as a result, the value of 2nd index in the resultant tensor.
 
 We can use the `new_expr` and optimize it using our optimization transform, instead of using `expr` and calling the transform for optimization. We call such optimization Lazy as it optimizes an expression only one index at a time. It only optimizes them when we try to evaluate them.
 
@@ -50,12 +50,12 @@ We can use the `new_expr` and optimize it using our optimization transform, inst
 
 ### Eager Expression optimization
 
-In this mode of expression optimization we choose the actual expression and optimize it when it is requested for evaluation. Consider the same example as above:
+In this mode of expression optimization, we choose the actual expression and optimize it when it is requested for evaluation. Consider the same example as above:
 
 ```cpp
 auto expr = td + td2;
 // Something happens
-// We havn't optimized it yet.
+// We haven't optimized it yet.
 tensor_type t = expr; // before we evaluate we optimize
 ```
 
@@ -82,14 +82,14 @@ auto res_at_2 = expr(2);
 
 #### Pros of Lazy Expression optimizer
 
-- When user wants to evaluate only certain indices of the expression, We make sure that it is optimized before evaluation
+- When the user wants to evaluate only certain indices of the expression, We make sure that it is optimized before evaluation
 - The expression which is optimized in this case has non-tensor terminal nodes which are usually easy to move or copy then complete tensor
 - Can be easily implemented to optimize sparse tensors
 
 #### Cons of Lazy Expression optimizer
 
 - For every element evaluated we make a call to the optimization transform
-- Depending upon the complexity of optimization transform this become a bottleneck for performance
+- Depending upon the complexity of optimization transform this becomes a bottleneck for performance
 
 
 
