@@ -40,7 +40,8 @@ You can still use mdspan's way of creating extents for example
 
 ```cpp
 auto e1 = basic_static_extents<size_t,4, dynamic_extent, dynamic_extent, dynamic_extent, dynamic_extent >{};
-auto e2 = basic_static_extents<size_t,4>{}; // they both are equivalent
+auto e2 = basic_static_extents<size_t,4>{};
+auto e3 = dynamic_extents<4>{};// they are equivalent
 ```
 
 Advantage of this implementation is that their is size or rank checking and checking for initialising extents
