@@ -72,7 +72,7 @@ If you want use both static and dynamic extents use header [`extents.hpp`](https
 Similarly if you want use both static and dynamic strides use header [`strides.hpp`](https://github.com/BoostGSoC19/tensor/blob/framework/include/boost/numeric/ublas/tensor/strides.hpp)
 
 ## New To Tensor
-1. **`basic_extents_impl`**
+1. ### `basic_extents_impl`
 
 It is in detail namespace of ublas and it is an engine for static extents as it has all the logic. It decides how
 to create the extents with the given parameter pack
@@ -120,7 +120,21 @@ to create the extents with the given parameter pack
 |  `ptrdiff_t product(int k)` | Returns product from starting k to the end | Returns 1 for empty basic_shape |
 |  `ptrdiff_t product()` | Returns product of extents | Returns 1 for empty basic_shape |
 
-2. **`static_extents`**
+
+```cpp
+
+template <ptrdiff_t R, ptrdiff_t... E>
+using extents = boost::numeric::ublas::detail::basic_extents_impl<0,boost::numeric::ublas::detail::make_basic_shape_t<R, E...>>;
+
+auto e1 = extents<2,1,2>{};
+auto e2 = extents<3,1,3,1>{};
+auto e3 = extents<4,1,4,1,1>{};
+auto e4 = extents<5,5,1,1,1,1>{};
+auto e5 = extents<6>{6,1,1,1,1,1};
+
+```
+
+2. ###`static_extents`
 
 It helps you to create extents at compile and runtime as you can create whole extents at compile time or create extents at runtime or mix of both but with compile time rank so you cannot change the rank afterwards if you want dynamic rank then choose `basic_extents`. 
 
@@ -196,7 +210,17 @@ It helps you to create extents at compile and runtime as you can create whole ex
   * `dynamic_extents</*Rank*/>` => static rank and dynamic extents
   * `dynamic_extents<>` => dynamic rank and dynamic extents
 
-3. **`static_strides`**
+```cpp
+
+auto e1 = static_extents <1,2>{};
+auto e2 = dynamic_extents<3>{1,3,1};
+auto e3 = dynamic_extents<>{1,4,1,1};
+auto e4 = static_extents <5,1,1,1,1>{};
+auto e5 = static_extents<6>{6,1,1,1,1,1}; // dynamic_extents<6>{6,1,1,1,1,1} they both equivalent
+
+```
+
+3. ### `static_strides`
 
 It helps you to create strides at compile using `static_extents`
 
@@ -266,6 +290,22 @@ It helps you to create strides at compile using `static_extents`
 |  Alias template | Description |
 | --- | --- |
 |  `template <class E, class Layout> using  stride_t  =  typename  stride_type<E, Layout>::type` | Type alias of `stride_type<E,Layout>::type`|
+
+```cpp
+
+using e1 = static_extents<1,2>;
+using e2 = dynamic_extents<3>;
+using e3 = dynamic_extents<>;
+using e4 = static_extents <5,1,1,1,1>;
+using e5 = static_extents<6>; // dynamic_extents<6> they both equivalent
+
+auto s1 = stride_t<e1,first_order>{};
+auto s2 = stride_t<e2,first_order>{1,3,1};
+auto s3 = stride_t<e3,last_order>{dynamic_extents<>{1,4,1,1}};
+auto s4 = stride_t<e4,last_order>{};
+auto s5 = stride_t<e4,last_order>{6,1,1,1,1,1};
+
+```
 
 
 ## Updated `tensor` class
