@@ -36,7 +36,7 @@ struct tensor_expression{
 };
 ```
 
-Using [Boost.YAP User Macros](https://www.boost.org/doc/libs/1_70_0/doc/html/boost_yap/manual.html#boost_yap.manual.operator_macros) I have overloaded all the logical, assignment and arithmetic operators. The list of all operator are as follow:
+Using [Boost.YAP User Macros](https://www.boost.org/doc/libs/1_70_0/doc/html/boost_yap/manual.html#boost_yap.manual.operator_macros) I have overloaded all the relational, assignment and arithmetic operators. The list of all operator are as follow:
 
 | `+`  | `-`  | `*`  | `/`  | `==` | `!=` | `>`  | `<`  | `>=` | `<=` |
 | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
@@ -49,7 +49,7 @@ All these operators are overloaded with anything including custom scalar types, 
 
 ### Behaviour of `tensor_expression`
 
-The new expression template closely mimics the standard behavior of integral and type promotions. A simple way to think about this that any expression expands to its true form. Let me give an Example:
+The new expression template closely mimics the standard behaviour of integral and type promotions. A simple way to think about this that any expression expands to its true form. Let me give an Example:
 
 Say we build an expression to add two tensors of different data-types. For simplicity, we are skipping other tensor template parameters.
 
@@ -90,25 +90,25 @@ std::cout<<a.at(0)<<" and "<<b.at(0)<<"\n";
 
 Prints `8` and `8.2`
 
-Notice how the same expression results in two different types. This is the same behavior is expected if we write the same expression.
+Notice how the same expression results in two different types. This is the same behaviour is expected if we write the same expression.
 
 ```cpp
 int a = 4 + 4.2; // a is 8
 float b = 4 + 4.2; // b is 8.2
 ```
 
-We everywhere follow this rule, Actually, it is the default behavior of overloads of `Boost.YAP` and putting any restrictions is just a lot of work.
+We everywhere follow this rule, Actually, it is the default behaviour of overloads of `Boost.YAP` and putting any restrictions is just a lot of work.
 
 
-> Initially all these behavior may seem like something that promote bugs. In reality, an numeric computation library must follow the standard rules for numeric in computing. It is all dependent on the end-user how they use these freedoms.
+> Initially all these behaviour may seem like something that promote bugs. In reality, an numeric computation library must follow the standard rules for numeric in computing. It is all dependent on the end-user how they use these freedoms.
 
-> **NOTE: If a logical expression contains more than 1 logical operands a runtime exception is thrown**
+> **NOTE: If a relational expression contains more than 1 relational operands a runtime exception is thrown**
 
 
 
-#### Handling Logical Expressions
+#### Handling Relational Expressions
 
-Logical Expression is those expressions that have at-lease one logical lazy operator in them. Say
+Relational Expression is those expressions that have at-lease one relational lazy operator in them. Say
 
 ```cpp
 auto expr = ((t1 + t2) == (t1 * 2));
@@ -128,7 +128,7 @@ if(t1 + t2){ // throws std::runtime_error. Cannot convert to boolean.
 }
 ```
 
-> Note: The evaluation of logical expressions stop as soon as any index fails the Predicate. Evaluating or trying to convert an expression  into a bool that does not have a logical operator throws a **run-time error**
+> Note: The evaluation of relational expressions stop as soon as any index fails the Predicate. Evaluating or trying to convert an expression  into a bool that does not have a relational operator throws a **run-time error**
 
 
 
@@ -197,7 +197,7 @@ The matrix or vector expression is wrapped into a terminal. They are still not-e
 
 > Note: We evaluate the ` matrix_expression`  within the `tensor_expression` lazily element-wise. If the only 0th index value is required we first evaluate the matrix expression for only index 0 then follow the YAP evaluation. All this is handled by internal transforms.
 
- In the above expression, `mat_expr` is a matrix expression since the expression does not involve any tensor operands. This makes out expression template backward compatible as we have absolutely done nothing to old expression templates. 
+ In the above expression, `mat_expr` is a matrix expression since the expression does not involve any tensor operands. This makes out expression template backwards compatible as we have absolutely done nothing to old expression templates. 
 
 
 
