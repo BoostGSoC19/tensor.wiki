@@ -5,8 +5,8 @@
 
 Introduction to `static strides` and `static extents` is one step closer to making static Tensor which will make Tensor more efficient.
 
-First Cem Bassoy and I decided to integrate kokkos [mdspan](https://github.com/kokkos/array_ref/blob/master/reference/include/detail/mdspan_helper) but the problem with this implementation is that it is made with keeping array in mind so it was very difficult to integrate with Tensor. To
-get rid of the problems I implemented the whole static strides and static extents from ground up for keeping tensor in mind.
+First Cem Bassoy and I decided to integrate kokkos [mdspan](https://github.com/kokkos/array_ref/blob/master/reference/include/detail/mdspan_helper) but the problem with this implementation is that it is made with keeping array in mind as you cannot define how dimensions you required at compile time to do so you have to hard code the extents as you do in arrays and there was few functions used for array manipulation so I had to them because of which it was very difficult to integrate with Tensor. To
+get rid of the problems I implemented the whole static strides and static extents from ground up for keeping tensor in mind or refactored some part of the code.
 
 **Problems with Kokkos mdspan**
 
@@ -14,7 +14,7 @@ get rid of the problems I implemented the whole static strides and static extent
 static rank but dynamic extents impossible.
 i.e `extents<2,3,4,5>`, `extents<2,dynamic_extent,4,5>`
 
-`extents<5>` extents of size 5 is not possible
+`extents<5>` extents of size 5 is not possible with this way so alternative to this in mdspan is `extents< dynamic_extent, dynamic_extent, dynamic_extent, dynamic_extent, dynamic_extent >` is very haptic for example lets say you want extents with size 100 then you have repeat dynamic_extent for hundred times. 
 
 2. Few unnecessary functions and data members related to arrays or not related to tensor.
 i.e `static_extent(int)`, `struct mdspan_prop`, etc
@@ -35,6 +35,15 @@ auto s1 = make_basic_shape_t<5>{};// basic_shape<-1,-1,-1,-1,-1>
 auto s2 = make_basic_shape_t<3,1,2,3>{};// basic_shape<1,2,3>
 
 ```
+
+You can still use mdspan's way of creating extents for example
+
+```cpp
+auto e1 = basic_static_extents<size_t,4, dynamic_extent, dynamic_extent, dynamic_extent, dynamic_extent >{};
+auto e2 = basic_static_extents<size_t,4>{}; // they both are equivalent
+```
+
+Advantage of this implementation is that their is size or rank checking and checking for initialising extents
 
 2. Second problem was easily mitigated as I removed the unused methods and data members
 
