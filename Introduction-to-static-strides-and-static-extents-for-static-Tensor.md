@@ -299,11 +299,11 @@ using e3 = dynamic_extents<>;
 using e4 = static_extents <5,1,1,1,1>;
 using e5 = static_extents<6>; // dynamic_extents<6> they both equivalent
 
-auto s1 = stride_t<e1,first_order>{};
-auto s2 = stride_t<e2,first_order>{1,3,1};
-auto s3 = stride_t<e3,last_order>{dynamic_extents<>{1,4,1,1}};
-auto s4 = stride_t<e4,last_order>{};
-auto s5 = stride_t<e4,last_order>{6,1,1,1,1,1};
+auto s1 = stride_t<e1,first_order>{}; //static_strides
+auto s2 = stride_t<e2,first_order>{1,3,1};//static_strides
+auto s3 = stride_t<e3,last_order>{dynamic_extents<>{1,4,1,1}};//dynamic strides of type basic_strides
+auto s4 = stride_t<e4,last_order>{};//static_strides
+auto s5 = stride_t<e4,last_order>{6,1,1,1,1,1};//static_strides
 
 ```
 
