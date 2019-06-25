@@ -144,7 +144,7 @@ auto e5 = extents<6>{6,1,1,1,1,1};
 
 ```
 
-2. ###`static_extents`
+2. ### `static_extents`
 
 It helps you to create extents at compile and runtime as you can create whole extents at compile time or create extents at runtime or mix of both but with compile time rank so you cannot change the rank afterwards if you want dynamic rank then choose `basic_extents`. 
 
@@ -207,6 +207,7 @@ It helps you to create extents at compile and runtime as you can create whole ex
 |  Type Trait | Description | Template Parameter|
 | --- | --- | --- |
 |  `template<ptrdiff_t... E> struct  dynamic_extents_impl` | Type trait for selecting either `basic_static_extents` with dynamic extents or `basic_extents`| `E` parameter pack containing extents|
+|  `template <class E> struct is_dynamic` | Type trait for checking if it is dynamic extents or not| `E` type of extents `static_extents</*Extents*/>`, `dynamic_extents</*Rank*/>` and `dynamic_extents <>`|
 
 * #### Alias templates
 
