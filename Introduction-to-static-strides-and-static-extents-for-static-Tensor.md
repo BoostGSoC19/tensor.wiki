@@ -318,6 +318,19 @@ auto s5 = stride_t<e4,last_order>{6,1,1,1,1,1};//static_strides
 
 ```
 
+4. ### Free Functions for extents
+
+|  Function Template | Function Name | Description |
+| --- | --- | --- |
+|  `template <class E, /enabling_if for extents/>` | `bool valid(E const&)` | Returns if extents is valid or not |
+|  `template <class E, /enabling_if for extents/>` | `std::string to_string(E const&)` | Returns the string representation of extents |
+|  `template <class E, /enabling_if for extents/>` | `bool is_scalar(E const&)` | Returns if extents is scalar or not |
+|  `template <class E, /enabling_if for extents/>` | `bool is_vector(E const&)` | Returns if extents is vector or not |
+|  `template <class E, /enabling_if for extents/>` | `bool is_matrixE const&)` | Returns if extents is matrix or not |
+|  `template <class E, /enabling_if for extents/>` | `bool is_tensor(E const&)` | Returns if extents is tensor or not |
+|  `template <class E, /enabling_if for extents/>` | `basic_extents<T> squeeze(E const&)` | Returns `basic_extents` or `dynamic_extents<>` containing squeezed extents |
+|  `template <class E, /enabling_if for extents/>` | `size_t product(E const&)` | Returns the product of extents or total size of the memory needed for storing the tensor |
+
 
 ## Updated `tensor` class
 
