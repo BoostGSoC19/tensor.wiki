@@ -17,7 +17,7 @@ i.e `extents<2,3,4,5>`, `extents<2,dynamic_extent,4,5>`
 `extents<5>` extents of size 5 is not possible with this way so alternative to this in mdspan is `extents< dynamic_extent, dynamic_extent, dynamic_extent, dynamic_extent, dynamic_extent >` is very haptic for example lets say you want extents with size 100 then you have repeat dynamic_extent for hundred times. 
 
 2. Few unnecessary functions and data members related to arrays or not related to tensor.
-i.e `static_extent(T*)`, `struct mdspan_prop`, etc
+i.e `extent<...>(T*)`, `struct mdspan_prop`, etc
 
 3. Unnecessary code which was not related to tensor such as props, etc.
 i.e `struct slices_impl`, `struct mdspan_prop`, etc
