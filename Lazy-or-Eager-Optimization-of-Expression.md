@@ -1,3 +1,9 @@
+### Archived
+
+This discussion has been resolved after a lot of thinking. I have decided to use *lazy expression optimization* as there were some language limitations with Eager Optimization (not evaluation). In the approach provided by the author of YAP [here](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization) the same lazy approach has been used. We mitigate the cons of this approach by designing a better optimization transform so that optimization cannot be a bottleneck.
+
+---
+
 In this wiki, I would like to discuss the approach that I should make to optimize an expression using YAP transforms. First, let me describe the two ways to optimize the expression:
 
 - Lazy optimization
