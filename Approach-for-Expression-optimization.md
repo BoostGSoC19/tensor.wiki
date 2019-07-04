@@ -1,4 +1,4 @@
->**DISCUSSION RESOLVED: I HAVE DECIDED TO USE YAP BASED EXPRESSION OPTIMIZER**
+>**RESOLVED: I HAVE DECIDED TO USE YAP BASED EXPRESSION OPTIMIZER**
 
 The string-based optimization I presented in the proposal is not very YAP friendly, If we can use YAP to transform expressions we can surely transform the expression into an optimized version easily. This not only makes the complete thing very uniform but also helps and reviews from YAP creators could help us better optimize the expressions using mathematical laws.
 
