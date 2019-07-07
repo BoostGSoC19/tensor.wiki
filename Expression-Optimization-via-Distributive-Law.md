@@ -2,13 +2,13 @@
 
 From [Britannica](https://www.britannica.com)
 
->**Distributive law** the law relating the operations of multiplication and addition, stated symbolically, `*a*(*b* + *c*) = *ab* + *ac*;` that is, the monomial [factor](https://www.britannica.com/science/factor-mathematics) *a* is distributed, or separately applied, to each [term](https://www.britannica.com/topic/term-logic) of the binomial factor *b* + *c*, resulting in the product *ab* + *ac*. From this law it is easy to show that the result of first adding several numbers and then multiplying the sum by some number is the same as first multiplying each separately by the number and then adding the products.
+>**Distributive law** the law relating the operations of multiplication and addition, stated symbolically, `*a*(*b* + *c*) = *ab* + *ac*;` that is, the monomial [factor](https://www.britannica.com/science/factor-mathematics) *a* is distributed, or separately applied, to each [term](https://www.britannica.com/topic/term-logic) of the binomial factor *b* + *c*, resulting in the product *ab* + *ac*. From this law, it is easy to show that the result of first adding several numbers and then multiplying the sum by some number is the same as first multiplying each separately by the number and then adding the products.
 
 ### Flexibility of Optimization
 
 #### Optimization at element-level
 
-We do optimization at element level rather than at tensor-level. It has many benefits as this is very good for adaptation to other tensor types such as `tensor_sparse` and other. It is due to this approach that we can even optimize the operations that involve scalars.
+We do optimization at element level rather than at tensor-level. It has many benefits as this is very good for adaptation to other tensor types such as `tensor_sparse` and others. It is due to this approach that we can even optimize the operations that involve scalars.
 
 Consider this example:
 
@@ -19,7 +19,7 @@ teensor<int> k{shape{5,5}, 3};
 auto expr = 3*s + k*7; // Still optimizes
 ```
 
-In the evaluation of this expression the tensor `k` is just a tensor with all values 3. The optimizer uses this as a common operand and optimizes the above expression into: `expr = 3*(s + 7)` 
+In the evaluation of this expression, the tensor `k` is just a tensor with all values 3. The optimizer uses this as a common operand and optimizes the above expression into: `expr = 3*(s + 7)` 
 
 In case `k` was a tensor of not all values 3 or only some values 3, the Optimizer would still optimize the expression partially.
 
@@ -27,11 +27,11 @@ In case `k` was a tensor of not all values 3 or only some values 3, the Optimize
 
 #### Metric for comparison
 
-Using Execution time as a metric for the performance was not a good idea as depending upon the scheduler and process counts the CPU may not do justice, So instead I have relied on the number of instructions that are executed during the executing. **The more the instruction the poor the performance.**  
+Using Execution time as a metric for the performance was not a good idea as depending upon the schedular and process counts the CPU may not do justice, So instead, I have relied on the number of instructions that are executed during the executing. **The more the instruction the poor the performance.**  
 
 #### Testing Code
 
-We have have deliberately chosen the following expression for evaluation `a*b + a*c` . Each operand in the expression is a tensor of extent `{500, 5000}`
+We have deliberately chosen the following expression for evaluation `a*b + a*c`. Each operand in the expression is a tensor of extent `{500, 5000}`
 
 ```cpp
 int main() {
@@ -121,17 +121,17 @@ valgrind --tool=callgrind ./b.out # Unoptimized binary
 >
 >==14569== I   refs:      **102,292,217**
 
-While I do not present any percentage of improvement in the execution. The lesser instruction to execute to evaluate a tensor is certainly better than evaluating after a lot of instructions. If optimization cannot take place after check for optimization . The check does not detoriate the performance by a big factor. In most cases of my run, I found that is was only about 2-5% more instructions.
+While I do not present any percentage of improvement in the execution. The lesser instruction to execute to evaluate a tensor is certainly better than evaluating after a lot of instructions. If optimization cannot take place after checking for optimization. The check does not deteriorate the performance by a big factor. In most cases of my run, I found that is was only about 2-5% more instructions.
 
 ### Configuration Macros
 
 We offer you control over the optimization using the following macros.
 
-- `BOOST_UBLAS_NO_EXPRESSION_OPTIMIZATION`: If defined this macro causes the expressions to not have any optimization applied. If you do not want us to optimize your expressions please define it during compilation of your sources.
+- `BOOST_UBLAS_NO_EXPRESSION_OPTIMIZATION`: If defined this macro causes the expressions do not have any optimization applied. If you do not want us to optimize your expressions please define it during the compilation of your sources.
 
 - `BOOST_UBLAS_NO_RECURSIVE_OPTIMIZATION`: If defined this macro causes the optimization to not re-curse to left and right operands in case **separated by `+` or `-`**.
 
-  In formally
+  Informally
 
   ```cpp
   tensor<int> a,b,c; // Assume some value in them each of them and same extent.
