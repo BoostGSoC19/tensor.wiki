@@ -8,7 +8,7 @@ From [Britannica](https://www.britannica.com)
 
 #### Optimization at element-level
 
-We do optimization at element level rather than at tensor-level. It has many benefits as this is very good for adaptation to other tensor types such as `tensor_sparse` and other. It is due to this approach that we can even optimize the operations that involve tensors.
+We do optimization at element level rather than at tensor-level. It has many benefits as this is very good for adaptation to other tensor types such as `tensor_sparse` and other. It is due to this approach that we can even optimize the operations that involve scalars.
 
 Consider this example:
 
