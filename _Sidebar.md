@@ -14,7 +14,7 @@
 * Documentation
   * [What's new in New Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/What's-new-in-New-Expression-Templates)
   * [Expression Optimization using Distributive Law](https://github.com/BoostGSoC19/tensor/wiki/Expression-Optimization-via-Distributive-Law)
-  * [`ublas::for_each` documentation]()
+  * [`ublas::for_each` documentation](https://github.com/BoostGSoC19/tensor/wiki/ublas::for_each-documentation)
 * Discussions
   * [RESOLVED: Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
   * [RESOLVED: Lazy or Eager Expression Optimization?](https://github.com/BoostGSoC19/tensor/wiki/Lazy-or-Eager-Optimization-of-Expression)
