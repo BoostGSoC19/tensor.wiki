@@ -1,4 +1,3 @@
-> ### Work in Progress
 
 ![Google Summer of Code](https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/GSoC-icon.svg/220px-GSoC-icon.svg.png)
 
