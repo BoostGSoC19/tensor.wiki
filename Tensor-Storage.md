@@ -22,22 +22,22 @@ It is a large data which has large amount of zeroes or zero elements are much gr
 
 # Current Implementation
 
-1. `tensor_storage`
+1. **`tensor_storage`**
 
 It is an empty base class which is used to know if it is a tensor storage or not.
 
 
-2. `dense_storage`
+2. **`dense_storage`**
 
 It is an empty class which is used to know if it is a dense tensor storage or not, which inherits from `tensor_storage`.
 
 
-3. `sparse_storage`
+3. **`sparse_storage`**
 
 It is an empty class which is used to know if it is a sparse tensor storage or not, which inherits from `tensor_storage`.
 
 
-4. `band_storage`
+4. **`band_storage`**
 
 It is an empty class which is used to know if it is a band tensor storage or not, which inherits from `tensor_storage`.
 
