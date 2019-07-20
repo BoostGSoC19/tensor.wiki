@@ -85,7 +85,7 @@ Conclusion from above code
 
 `std::unordered_map` does not contain `data` member function which returns the pointer to the memory where it data is stored but it's not the with only this implementation but with `Sparse Storage` and `Band Storage` as they are in compressed form and can have noncontiguous memory which undermines or limitation of current `tensor` implementation. `tensor` heavily relies on pointer to the contiguous memory and uncompressed form of data for `prod` functions, algorithms, etc. There is also decrease in performance of tensor contractions or tensor operation which is a trade off between access time and memory.
 
-## `default_storage` (Dense Storage)
+### `default_storage` (Dense Storage)
 
 It is used to decide to which dense structure to use between `std::array` and `std::vector` structure according to the extents type for example static extents or dynamic extents. `tensor` has default storage type  `default_storage` but if you other storage or user-defined storage you can simply pass your storage inheriting from three types `dense_storage`, `sparse_storage` or `band_storage` for better support.
 
