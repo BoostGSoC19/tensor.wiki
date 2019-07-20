@@ -8,40 +8,40 @@ A `data structure` is a particular way of organizing data in a computer so that 
 2. Band Storage
 3. Sparse Storage   
 
-## Dense Storage
+### Dense Storage
 
 It ​store values in a contiguous sequential block of memory where all values are represented because of which they heavy on memory side. If we have large amount of non-zeroes or non-zero elements are much greater than number of zero elements, it is prefered to store in dense as there is no gain in using other storage type. As they are contiguous memory which can be cached and making operations faster than other containers.
 
-## Band Storage
+### Band Storage
 
 It is a ​sparse ​whose non-zero entries are confined to a diagonal ​band,​ comprising the ​main diagonal and zero or more diagonals on either side. It is also stored similarly as sparse tensor.
 
-## Sparse Storage
+### Sparse Storage
 
 It is a large data which has large amount of zeroes or zero elements are much greater than number of non-zero elements, it's faster to perform computation by iterating through the non-zero elements. They are compressed using various algorithms or data structure such as CSR, maps, etc.
 
 # Current Implementation
 
-## `tensor_storage`
+1. `tensor_storage`
 
 It is an empty base class which is used to know if it is a tensor storage or not.
 
 
-## `dense_storage`
+2. `dense_storage`
 
 It is an empty class which is used to know if it is a dense tensor storage or not, which inherits from `tensor_storage`.
 
 
-## `sparse_storage`
+3. `sparse_storage`
 
 It is an empty class which is used to know if it is a sparse tensor storage or not, which inherits from `tensor_storage`.
 
 
-## `band_storage`
+4. `band_storage`
 
 It is an empty class which is used to know if it is a band tensor storage or not, which inherits from `tensor_storage`.
 
-## `compressed_map`
+### `compressed_map`
 
 `compressed_map` is a sparse storage which uses `std::unordered_map<const size_t, T>` to store data. It stores data by mapping stride or index of data element with data element but it will ignore zeroes and only stores non-zero elements. 
 
@@ -116,5 +116,5 @@ auto t = tensor< float, dynamic_extents<>, first_order, custom_storage<float> >{
 
 # Missing
 
-To mitigate problems which is mentioned in `compressed_map` and sparse storage we yet to come up with a interface similar to `std::iterator` which allow the access of data elements as sparse storage are compressed form of data which cannot be iterated directly by just getting pointer which current `tensor` exploits to do `tensor operations` but for sparse storage we have to employ some other interface which itself is a huge and time consuming and cannot be completed in GSoc period because we all have to agree and design a new interface for sparse storage or band storage which is time consuming and a huge task itself.
+To mitigate problems which is mentioned above in `compressed_map` and sparse storage we yet to come up with a interface similar to `std::iterator` which allow the access of data elements as sparse storage are compressed form of data which cannot be iterated directly by just getting pointer which current `tensor` exploits to do `tensor operations` but for sparse storage we have to employ some other interface which itself is a huge and time consuming and cannot be completed in GSoc period because we all have to agree and design a new interface for sparse storage or band storage which is time consuming and a huge task itself.
 
