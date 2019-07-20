@@ -19,7 +19,7 @@ teensor<int> k{shape{5,5}, 3};
 auto expr = 3*s + k*7; // Still optimizes
 ```
 
-In the evaluation of this expression, the tensor `k` is just a tensor with all values 3. The optimizer uses this as a common operand and optimizes the above expression into: `expr = 3*(s + 7)`. In this case the value put to expr would be `3*(6+7)=39`. 
+In the evaluation of this expression, the tensor `k` is just a tensor with all values 3. The optimizer uses this as a common operand and optimizes the above expression into: `expr = 3*(s + 7)`. In this case, the value put to expr would be `3*(6+7)=39`. 
 
 In case `k` was a tensor of not all values 3 or only some values 3, the Optimizer would still optimize the expression partially.
 
