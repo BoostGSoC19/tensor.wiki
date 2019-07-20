@@ -30,6 +30,7 @@
   * [Documentation](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Documentation)
 * Documentation
   * [Static Extents and Static Strides](https://github.com/BoostGSoC19/tensor/wiki/Introduction-to-static-strides-and-static-extents-for-static-Tensor)
+  * [Tensor Storage](https://github.com/BoostGSoC19/tensor/wiki/Tensor-Storage)
 * Discussions
   * [Adding Design Policy and Design Improvements](https://github.com/BoostGSoC19/tensor/wiki/Adding-Design-Policy-and-Improving-design)
 * Example Code
