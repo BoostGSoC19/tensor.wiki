@@ -1,4 +1,4 @@
-> RESOLVED: I HAVE DECIDED TO USE **EAGER EXPRESSION OPTIMIZATION aka Tensor level optimization**
+> RESOLVED: I HAVE DECIDED TO USE **EAGER / TENSOR - LEVEL EXPRESSION OPTIMIZATION**
 
 There were some language limitations with Eager Optimization (not evaluation). In the approach provided by the author of YAP [here](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization) the same lazy approach has been used. We mitigate the cons of this approach by designing a better optimization transform so that optimization cannot be a bottleneck.
 
