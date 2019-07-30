@@ -2,7 +2,7 @@
 
 From [Britannica](https://www.britannica.com)
 
->**Distributive law** the law relating the operations of multiplication and addition, stated symbolically, `*a*(*b* + *c*) = *ab* + *ac*;` that is, the monomial [factor](https://www.britannica.com/science/factor-mathematics) *a* is distributed, or separately applied, to each [term](https://www.britannica.com/topic/term-logic) of the binomial factor *b* + *c*, resulting in the product *ab* + *ac*. From this law, it is easy to show that the result of first adding several numbers and then multiplying the sum by some number is the same as first multiplying each separately by the number and then adding the products.
+>**Distributive law** the law relating the operations of multiplication and addition, stated symbolically, ` a*( b  +  c ) =  a*b  +  a*c ;` that is, the monomial [factor](https://www.britannica.com/science/factor-mathematics) *a* is distributed, or separately applied, to each [term](https://www.britannica.com/topic/term-logic) of the binomial factor *b* + *c*, resulting in the product *ab* + *ac*. From this law, it is easy to show that the result of first adding several numbers and then multiplying the sum by some number is the same as first multiplying each separately by the number and then adding the products.
 
 ### Flexibility of Optimization
 
