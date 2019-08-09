@@ -13,12 +13,12 @@
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
 * Documentation
   * [New Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/What's-new-in-New-Expression-Templates)
-  * [**[ARCHIVED, DISCARDED]** Optimization using Distribution](https://github.com/BoostGSoC19/tensor/wiki/Expression-Optimization-via-Distributive-Law)
+  * [**[OUTDATED]** Optimization using Distribution](https://github.com/BoostGSoC19/tensor/wiki/Expression-Optimization-via-Distributive-Law)
   * [`ublas::apply` documentation](https://github.com/BoostGSoC19/tensor/wiki/ublas::apply-documentation)
 * Discussions
-  * [**[ARCHIVED, RESOLVED]** Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
-  * [**[ARCHIVED, RESOLVED]** Lazy or Eager Expression Optimization?](https://github.com/BoostGSoC19/tensor/wiki/Lazy-or-Eager-Optimization-of-Expression)
-  * [**[ONGOING, ACTIVE]** The problem of tensor-level optimization](https://github.com/BoostGSoC19/tensor/wiki/The-Problem-of-Tensor-level-optimization)
+  * [**[RESOLVED]** Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
+  * [**[RESOLVED]** Lazy or Eager Expression Optimization?](https://github.com/BoostGSoC19/tensor/wiki/Lazy-or-Eager-Optimization-of-Expression)
+  * [**[ACTIVE]** The problem of tensor-level optimization](https://github.com/BoostGSoC19/tensor/wiki/The-Problem-of-Tensor-level-optimization)
 * Examples
   * [YAP Expression Examples](https://github.com/BoostGSoC19/tensor/wiki/YAP-Expression-Examples)
 
