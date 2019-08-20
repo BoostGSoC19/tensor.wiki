@@ -8,7 +8,7 @@
 ### Ashar's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Proposal)
   * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#ashars-task)
-  * [Future Work]()
+  * [Future Work](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Future-Work)
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
@@ -25,6 +25,7 @@
   * [`ublas::apply`]()
 * Experimental features
   * [`std::variant` based Runtime Optimizer]()
+  * [Einstein Notations]()
 
 ### Amit's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
