@@ -21,7 +21,8 @@
   * [**[RESOLVED]** Lazy or Eager Expression Optimization?](https://github.com/BoostGSoC19/tensor/wiki/Lazy-or-Eager-Optimization-of-Expression)
   * [**[RESOLVED]** The problem of tensor-level optimization](https://github.com/BoostGSoC19/tensor/wiki/The-Problem-of-Tensor-level-optimization)
 * Examples
-  * [YAP Expression Examples](https://github.com/BoostGSoC19/tensor/wiki/YAP-Expression-Examples)
+  * [Expression Examples](https://github.com/BoostGSoC19/tensor/wiki/YAP-Expression-Examples)
+  * [`ublas::apply` Examples]()
 * Experimental features
   * [`std::variant` based Runtime Optimizer]()
 
