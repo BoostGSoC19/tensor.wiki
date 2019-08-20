@@ -13,7 +13,7 @@
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
 * Documentation
   * [New Expression Templates](https://github.com/BoostGSoC19/tensor/wiki/What's-new-in-New-Expression-Templates)
-  * [**[OUTDATED]** Optimization using Distribution](https://github.com/BoostGSoC19/tensor/wiki/Expression-Optimization-via-Distributive-Law)
+  * [**[ARCHIVED]** Optimization using Distribution](https://github.com/BoostGSoC19/tensor/wiki/Expression-Optimization-via-Distributive-Law)
   * [`ublas::apply` documentation](https://github.com/BoostGSoC19/tensor/wiki/ublas::apply-documentation)
 * Discussions
   * [**[RESOLVED]** Approach for expression optimization](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
