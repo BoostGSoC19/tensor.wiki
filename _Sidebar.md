@@ -8,6 +8,7 @@
 ### Ashar's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Proposal)
   * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#ashars-task)
+  * [Future Work]()
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
@@ -21,6 +22,8 @@
   * [**[RESOLVED]** The problem of tensor-level optimization](https://github.com/BoostGSoC19/tensor/wiki/The-Problem-of-Tensor-level-optimization)
 * Examples
   * [YAP Expression Examples](https://github.com/BoostGSoC19/tensor/wiki/YAP-Expression-Examples)
+* Experimental features
+  * [`std::variant` based Runtime Optimizer]()
 
 ### Amit's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
