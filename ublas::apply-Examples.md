@@ -1,0 +1,1 @@
+> This section will contain the examples about the usage of ublas::apply
