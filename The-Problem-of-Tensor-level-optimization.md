@@ -1,3 +1,5 @@
+> **RESOLVED**: WE HAVE DECIDED TO USE `std::variant` TO SOLVE THIS PROBLEM.
+
 ### PRELUDE
 
 The problem for optimization using a YAP transform is discussed below. I have tried to make it more simple and easy to understand at the same time making it detailed enough so that we could discuss the possible solutions.
