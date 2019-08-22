@@ -4,11 +4,11 @@
 
 * [General Information](https://github.com/BoostGSoC19/tensor/wiki/General-Information)
 * [Project Description](https://github.com/BoostGSoC19/tensor/wiki/Project-Description)
+* [Future Work](https://github.com/BoostGSoC19/tensor/wiki/Future-Works)
 
 ### Ashar's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Proposal)
   * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#ashars-task)
-  * [Future Work](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Future-Work)
 * Implementation
   * [Commit History](https://github.com/BoostGSoC19/tensor/commits)
   * [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
