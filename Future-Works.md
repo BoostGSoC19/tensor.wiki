@@ -1,5 +1,3 @@
-# Future Work
-
 This section contains the work that has been set to be done in the future / Post-GSoC period. Some of the these work are here because I couldn't complete it during Google summer of Code Period, while some are here because of some technical difficulties in YAP. The complete work can monitored in the kanaban board [here](https://github.com/BoostGSoC19/tensor/projects/7).
 
 ---
