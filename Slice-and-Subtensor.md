@@ -17,6 +17,10 @@ I took the slice implementation from [Cem Bassoy's](https://github.com/bassoy) p
 3. Removed two functions which were not begin used ( `operator[]` for getting the position and `operator()` for getting new slice after passing old slice )
 4. No concept of `ran` function
 
+## Missing Feature
+
+1. Reverse iterating when step is < 0
+
 ```cpp
 using namespace boost::numeric::ublas;
 
@@ -70,6 +74,18 @@ auto s14 = span::slice<-3>{};
 auto s15 = span::slice<-3, 8>{}; 
 
 ```
+## Customizing Slice
+
+`boost::numeric::ublas::span::slice<>` is type alias for `boost::numeric::ublas::basic_slice<ptrdiff_t,Args...>` so for some reason you want to use different type for slice.
+
+```cpp
+
+template<ptrdiff_t... Args>
+using my_slice = boost::numeric::ublas::basic_slice<size_t,Args...>;
+
+auto s1 = my_slice<0,6,3>{};
+
+```
 
 # Subtensor
 
@@ -107,4 +123,4 @@ auto s5 = subtensor{ t1, ,span::slice<>{0,5},span::slice<>{4} };
 
 # Future scope
 
-I will try to mitigate all the problems which are discussed above and I am thinking of adding python like slice using string. This slice using string will reduce writing slice again and again as it will follow **DRY**( Do not Repeat Yourself )
+I will try to mitigate all the problems which are discussed above, after mitigating I will implement reverse iterating  when step < 0 and I am thinking of adding python like slice using string. This slice using string will reduce writing slice again and again as it will follow **DRY**( Do not Repeat Yourself ). 
