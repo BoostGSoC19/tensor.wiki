@@ -6,7 +6,7 @@ All the example which has an extent in their comments are the values after trans
 ```cpp
 // original value (start: -6, end: -1, step: 1)
 // after transformation ( start: extent - 6, end: extent - 1, step: 1 )
-auto s1 = span::slice<-6,-1>;
+auto s1 = span::slice<-6,-1>{};
 ```
 
 
