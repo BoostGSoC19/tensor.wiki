@@ -12,15 +12,15 @@ I took the slice implementation from [Cem Bassoy's](https://github.com/bassoy) p
 
 ## Current slice vs Old slice
 
-1. I have combined the both stridden and sliced slice as the previous one used the tag to identify them.
+1. I have combined both stridden and sliced slice as the previous one used the tag to identify them.
 2. Added static and dynamic concept and there is no such concept in the previous one.
-3. Removed two functions which were not begin used ( `operator[]` for getting position and `operator()` for getting new slice after passing old slice )
+3. Removed two functions which were not begin used ( `operator[]` for getting the position and `operator()` for getting new slice after passing old slice )
 4. No concept of `ran` function
 
 ```cpp
 using namespace boost::numeric::ublas;
 
-// can be both static or dynamic based the situation but by default its treated as dynamic
+// can be both static or dynamic based the situation but by default, it's treated as dynamic
 auto s1 = span::slice<>{}; 
 
 // dynamic slice ( start: 0, end: 10, step: 1 )
@@ -75,12 +75,12 @@ auto s15 = span::slice<-3, 8>{};
 
 Similar to slice I took the implementation from [subtensor](https://github.com/BoostGSoC18/tensor/blob/subtensor/include/boost/numeric/ublas/tensor/subtensor.hpp) and added the support for both the static slice and the dynamic slice.
 
-I also modified the subtensor helper functions which needed to be modified for static slice and dynamic slice. Now if tensor has static extents and static slice, the type of subtensor will be static subtensor and other this condition subtensor is dynamic subtensor.
+I also modified the subtensor helper functions which needed to be modified for the static slice and dynamic slice. Now if tensor has static extents and static slice, the type of subtensor will be static subtensor and other this condition subtensor is dynamic subtensor.
 
 ## Missing Features
 
-1. It is missing few functions such `data`, `rank, etc
-2. Better support for tensor operation
+1. It is missing a few functions such as `data`, `rank, etc
+2. Better support for the tensor operation
 
 ```cpp 
 using namespace boost::numeric::ublas;
@@ -95,4 +95,12 @@ auto s2 = t1(span::slice<>{2,3}, span::slice<>{}};
 
 //dynamic subtensor
 auto s3 = t2(span::slice<>{2,3}, span::slice<>{}};
+
+/-----------other ways to create subtensor---------------/
+
+// static subtensor
+auto s4 = subtensor<decltype(t1),span::slice<0,5>,span::slice<4>>{ t1 };
+
+// dynamic subtensor
+auto s5 = subtensor{ t1, ,span::slice<>{0,5},span::slice<>{4} };
 ```
