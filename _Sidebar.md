@@ -36,7 +36,9 @@
 * Documentation
   * [Static Extents and Static Strides](https://github.com/BoostGSoC19/tensor/wiki/Introduction-to-static-strides-and-static-extents-for-static-Tensor)
   * [Tensor Storage](https://github.com/BoostGSoC19/tensor/wiki/Tensor-Storage)
+  * [Slice and Subtensor](https://github.com/BoostGSoC19/tensor/wiki/Slice-and-Subtensor)
 * Discussions
   * [Adding Design Policy and Design Improvements](https://github.com/BoostGSoC19/tensor/wiki/Adding-Design-Policy-and-Improving-design)
 * Example Code
   * [Static Extents and Static Stride](https://github.com/BoostGSoC19/tensor/wiki/Example-Code-for-static-extents-and-static-strides)
+  * [Slice and Subtensor](https://github.com/BoostGSoC19/tensor/wiki/Slice-and-Subtensor-Examples)
