@@ -79,7 +79,7 @@ I also modified the subtensor helper functions which needed to be modified for t
 
 ## Missing Features
 
-1. It is missing a few functions such as `data`, `rank, etc
+1. It is missing a few functions such as `data`, `rank`, etc
 2. Better support for the tensor operation
 
 ```cpp 
