@@ -104,3 +104,7 @@ auto s4 = subtensor<decltype(t1),span::slice<0,5>,span::slice<4>>{ t1 };
 // dynamic subtensor
 auto s5 = subtensor{ t1, ,span::slice<>{0,5},span::slice<>{4} };
 ```
+
+# Future scope
+
+I will try to mitigate all the problems which are discussed above and I am thinking of adding python like slice using string. This slice using string will reduce writing slice again and again as it will follow **DRY**( Do not Repeat Yourself )
