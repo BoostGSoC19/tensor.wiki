@@ -124,12 +124,12 @@ auto t2 = tensor{static_extents<10,10>{},1.f};
 
 // static subtensor
 // here span::slice<>{} considered as static slice
-auto s1 = t1(span::slice<2,3>{}, span::slice<>{}};
+auto s1 = t1(span::slice<2,3>{}, span::slice<>{});
 
 // dynamic subtensor
-auto s2 = t1(span::slice<>{2,3}, span::slice<>{}};
+auto s2 = t1(span::slice<>{2,3}, span::slice<>{});
 
 // dynamic subtensor
-auto s3 = t2(span::slice<>{2,3}, span::slice<>{}};
+auto s3 = t2(span::slice<>{2,3}, span::slice<>{});
 
 ```
