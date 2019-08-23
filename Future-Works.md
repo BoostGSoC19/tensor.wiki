@@ -80,3 +80,53 @@ We are able to lazy-ify tensor-contractions involving multiple tensors, now we w
 
 ------
 
+### Slice using Strings
+
+**Assignee** [amitsingh19975](https://github.com/amitsingh19975)
+
+**Priority** Low
+
+**Description**
+
+Right now slice is provided using the struct `boost::numeric::ublas::span::basic_slice<...>` or `boost::numeric::ublas::span::slice<...>` which is very hectic to write, so string based slice will reduce the time consumed and complexity. The string based slice is also friendly and easy to use.
+
+```cpp
+auto t = tensor{dynamic_extents<>{10,10},1.f};
+auto s = t(" :5; : : 4 ");
+```
+-------
+### Improving Subtensor Support for Tensor Library
+
+**Assignee** [amitsingh19975](https://github.com/amitsingh19975)
+
+**Priority** High
+
+**Description**
+
+The current implementation of subtensor can only be used to create subtensor from tensor which needs to be able to use features of Tensor lib such as tensor contraction, etc. But due to time constraint I was unable to do it.
+
+-------
+
+### Improving Static Extents and Static Strides Support for Tensor Library
+
+**Assignee** [amitsingh19975](https://github.com/amitsingh19975)
+
+**Priority** High
+
+**Description**
+
+Due to the current tensor's expression template I was unable to fully integrate these features. Which deprived them from operator overloaded operations between different types of tensor. For example you cannot add two tensor with same extents but different type of extents.
+
+-------
+
+### Adding Better Support for Storage Types
+
+**Assignee** [amitsingh19975](https://github.com/amitsingh19975)
+
+**Priority** Medium
+
+**Description**
+
+The current implementation is not fully integrated to the tensors because of structure of Tensor lib and how tensor contraction are done and same problem as static extents and static strides.
+
+-------
