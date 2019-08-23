@@ -80,7 +80,7 @@ auto s15 = span::slice<-3, 8>{};
 
 ```cpp
 
-template<ptrdiff_t... Args>
+template<ptrdiff_t,... Args>
 using my_slice = boost::numeric::ublas::basic_slice<size_t,Args...>;
 
 auto s1 = my_slice<0,6,3>{};
@@ -101,7 +101,7 @@ I also modified the subtensor helper functions which needed to be modified for t
 ```cpp 
 using namespace boost::numeric::ublas;
 auto t1 = tensor{static_extents<10,10>{},1.f};
-auto t2 = tensor{static_extents<10,10>{},1.f};
+auto t2 = tensor{dynamic_extents<>{10,10},1.f};
 
 //static subtensor
 auto s1 = t1(span::slice<2,3>{}, span::slice<>{}};
