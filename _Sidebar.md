@@ -25,7 +25,7 @@
   * [`ublas::apply`](https://github.com/BoostGSoC19/tensor/wiki/ublas::apply-Examples)
 * Experimental features
   * [`std::variant` based Runtime Optimizer](https://github.com/BoostGSoC19/tensor/wiki/Runtime-Optimization-using-variants)
-  * [Einstein Notations](https://github.com/BoostGSoC19/tensor/wiki/Einstein-Notation)
+
 
 ### Amit's wiki
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Proposal)
