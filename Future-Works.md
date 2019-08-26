@@ -155,6 +155,6 @@ The slice in python and other languages support negative step which in turn make
 
 As per the request of the mentor the tensor expression should be more hidden from the user and this is possible if we make the tensor expression copy constructor private so that expressions are treated as tensor(means evaluated) instead of being un-evaluated. 
 
-Link to the issue is [here](https://github.com/BoostGSoC19/tensor/issues/50) 
+Link to the issue is [here](https://github.com/BoostGSoC19/tensor/issues/57) 
 
 -------
