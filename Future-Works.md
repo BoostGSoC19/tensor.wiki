@@ -144,3 +144,17 @@ The current implementation is not fully integrated into the tensors because of t
 The slice in python and other languages support negative step which in turn makes reverse iteration possible. Due time constraints I was unable to implement this feature into the tensor. I hope soon tensor will be able to do it.
  
 -------
+
+### Make tensor expression's copy constructor private
+
+**Assignee** [coder3101](https://github.com/coder3101)
+
+**Priority** Medium
+
+**Description**
+
+As per the request of the mentor the tensor expression should be more hidden from the user and this is possible if we make the tensor expression copy constructor private so that expressions are treated as tensor(means evaluated) instead of being un-evaluated. 
+
+Link to the issue is [here](https://github.com/BoostGSoC19/tensor/issues/50) 
+
+-------
