@@ -8,7 +8,7 @@ This Wiki contains a summary of all of our work including but not limited to dis
 
 | Student | Project                                                     | Link our wiki            |
 | :-----: | ----------------------------------------------------------- | ------------------------ |
-|  Ashar  | Adding Smart Expression templates to Tensor using Boost.YAP | [**LINK TO HOMEPAGE**]() |
+|  Ashar  | Adding Smart Expression templates to Tensor using Boost.YAP | [**HOMEPAGE**]() |
 |  Amit   | `Add your description here`                                 | `Add your link`          |
 
 
