@@ -7,6 +7,7 @@
 * [Future Work](https://github.com/BoostGSoC19/tensor/wiki/Future-Works)
 
 ### Ashar's wiki
+  * [Home](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Home)
   * [Project Proposal](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Proposal)
   * [Milestones and Tasks](https://github.com/BoostGSoC19/tensor/wiki/Project-Description#ashars-task)
 * Implementation
