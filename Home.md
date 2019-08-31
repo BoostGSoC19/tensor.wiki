@@ -6,7 +6,7 @@ We are two students [@amitsingh19975](https://github.com/amitsingh19975) and [@c
 
 This Wiki contains a summary of all of our work including but not limited to discussions, problems, solutions, and implementations. Please check the quick references on left for more information about our work. 
 
-| Student | Project                                                     | Link our wiki            |
+| Student | Project                                                     | Link to sub-wiki            |
 | :-----: | ----------------------------------------------------------- | ------------------------ |
 |  Ashar  | Adding Smart Expression templates to Tensor using Boost.YAP | [**HOMEPAGE**](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Home) |
 |  Amit   | `Add your description here`                                 | `Add your link`          |
