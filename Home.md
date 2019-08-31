@@ -9,7 +9,7 @@ This Wiki contains a summary of all of our work including but not limited to dis
 | Student | Project                                                     | Link to sub-wiki            |
 | :-----: | ----------------------------------------------------------- | ------------------------ |
 |  Ashar  | Adding Smart Expression templates to Tensor using Boost.YAP | [**HOMEPAGE**](https://github.com/BoostGSoC19/tensor/wiki/Ashar's-Home) |
-|  Amit   | `Add your description here`                                 | `Add your link`          |
+|  Amit   | Adding static support for tensor, storage types, and subtensor                                 | [**HOMEPAGE**](https://github.com/BoostGSoC19/tensor/wiki/Amit's-Wiki)          |
 
 
 
