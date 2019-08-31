@@ -7,6 +7,11 @@ We are two students [@amitsingh19975](https://github.com/amitsingh19975) and [@c
 
 This Wiki contains a summary of all of our work including but not limited to discussions, problems, solutions, and implementations. Please check the quick references on left for more information about our work. 
 
+ - Ashar worked on Improving and adding Smart Expression templates to the Tensor using Boost.YAP
+     - [**LINK TO ASHAR'S WIKI**]()
+ - Amit worked on adding interfaces for new tensor types such as sub-tensor and sparse tensors.
+     - [**LINK TO AMIT'S WIKI**]() 
+
 Please feel free to leave your comments and ideas here.
 
 
