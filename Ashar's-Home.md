@@ -23,17 +23,17 @@
   - [Diff Comparison](https://github.com/boostorg/ublas/compare/develop...BoostGSoC19:expr_template)
 
 - **Documentations**
-  - [New Expression templates]()
-  - [*Expression optimization*]()
-  - [`ublas::apply`]()
+  - [New Expression templates](https://github.com/BoostGSoC19/tensor/wiki/What's-new-in-New-Expression-Templates)
+  - [*Expression optimization*](https://github.com/BoostGSoC19/tensor/wiki/Expression-Optimization-via-Distributive-Law)
+  - [`ublas::apply`](https://github.com/BoostGSoC19/tensor/wiki/ublas::apply-documentation)
 
 - **Discussions**
-  - [*Approach for expression optimization*]()
-  - [*Lazy or Eager Expression optimization*]()
-  - [*Tensor Level Expression optimization Issues*]()
+  - [*Approach for expression optimization*](https://github.com/BoostGSoC19/tensor/wiki/Approach-for-Expression-optimization)
+  - [*Lazy or Eager Expression optimization*](https://github.com/BoostGSoC19/tensor/wiki/Lazy-or-Eager-Optimization-of-Expression)
+  - [*Tensor Level Expression optimization Issues*](https://github.com/BoostGSoC19/tensor/wiki/The-Problem-of-Tensor-level-optimization)
 
 - **Examples**
-  - [Expressions]()
-  - [`ublas::apply`]()
+  - [Expressions](https://github.com/BoostGSoC19/tensor/wiki/YAP-Expression-Examples)
+  - [`ublas::apply`](https://github.com/BoostGSoC19/tensor/wiki/ublas::apply-Examples)
 - **Experimental Features**
-  - [`std::variant` based optimizer for expressions]()
+  - [`std::variant` based optimizer for expressions](https://github.com/BoostGSoC19/tensor/wiki/Runtime-Optimization-using-variants)
