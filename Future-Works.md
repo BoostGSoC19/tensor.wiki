@@ -12,6 +12,24 @@ This section contains the work that has been set to be done in the future / Post
 
 All the Boost Libraries have `detail` implementation in a separate directory called `detail`. It is so kept to keep things organized and also let user know that some header belong to detail directory and should not be included. Our current tensor source does not have any such directory rather everything is kept at one place. We are keeping our `detail` in a separate nested namespace. Due to this it becomes very difficult to maintain the library and add features to it. 
 
+**Resulting Directory Tree**
+
+```
+include/
+	boost/
+		numeric/
+			ublas/
+				..
+				tensor/
+					detail/
+					..
+					..
+				..
+				..
+```
+
+
+
 Link to the Issue is [here](https://github.com/BoostGSoC19/tensor/issues/48)
 
 ---
@@ -25,6 +43,20 @@ Link to the Issue is [here](https://github.com/BoostGSoC19/tensor/issues/48)
 **Description**
 
 The new tensor expression that uses YAP is copy/movable, this allows us to reliably move and copy the expression allowing us to use it as a function argument. Due to those features we were able to add many utilities such as `ublas::apply` and `expression_optimizer` . These utilities cannot be used with `ublas::expressions` because they can't be copied or moved. In order to add full interoperability between the tensor and `ublas::expression` we need to make them copy and movable. 
+
+**Example**
+
+```cpp
+auto m1 = ublas::matrix<int>(5,5,2);
+auto m2 = ublas::matrix<int>(5,5,1);
+
+auto expr = 2*m1 + 3*m2; // At this moment expr holds garbage.
+// No way to copy construct ublas expressions.
+
+matrix<int> ans = expr;
+```
+
+
 
 Link to the Issue is [here](https://github.com/BoostGSoC19/tensor/issues/49)
 
@@ -40,6 +72,17 @@ Link to the Issue is [here](https://github.com/BoostGSoC19/tensor/issues/49)
 
 Current tensor evaluation is carried out using Open-MP parallel `for` loop. We initially presented in our proposal for the idea of adding a device based execution policy just like Eigen. Due to some issues with tensor-expression optimizer, we failed to achieve this goal. This features however has been now moved to future work sections. We both will do this together, this involves adding documentation and tests as well. 
 
+**Example**
+
+> Just for demonstration purpose Interfaces may change
+
+```cpp
+auto some_expr = m1 + t2*3;
+
+tensor_type ans = some_expr.via(/* device name */ ublas::device::gpu{});
+tensor_type res<ublas::device::cpu< /* num threads */ 4>> = some_expr;
+```
+
 Link to the Issue is [here](https://github.com/BoostGSoC19/tensor/issues/12)
 
 ------
@@ -54,6 +97,21 @@ Link to the Issue is [here](https://github.com/BoostGSoC19/tensor/issues/12)
 
 Expression optimization was not possible to be done at compile-time for dynamic tensors. We are now using `std::variant` to optimize the expression at runtime this is a experimental feature and more information could be found at [this(add)]() page. Once we find the this implementation is beneficial we will add this to main branch.
 
+**Optimization Properties**
+
+```cpp
+// Scalars
+a + a = 2*a;
+5*a + 3*a = 8*a;
+8*a - 2*a + 6*b = 3*a + 6*b
+
+// Distibution
+a*b + a*c = a*(b+c)
+b*f - g*f = f*(b-f)
+```
+
+
+
 ------
 
 ### Einstein Notation's Lazy Evaluation
@@ -65,6 +123,13 @@ Expression optimization was not possible to be done at compile-time for dynamic 
 **Description**
 
 Currently we are able to build up expression representing Einstein Notation but we cannot evaluate those lazy expressions. We plan to add make those expression evaluate-able, once we understand how those operations are performed for tensors involving multiple tensors.
+
+**Example**
+
+```cpp
+tensor_type ans = t1(_i, _j, _k) * t2(_i, _x, _y) * t3(_x, _k);
+// This should evaluate into a tensor.
+```
 
 ------
 
@@ -142,7 +207,7 @@ The current implementation is not fully integrated into the tensors because of t
 **Description**
 
 The slice in python and other languages support negative step which in turn makes reverse iteration possible. Due time constraints I was unable to implement this feature into the tensor. I hope soon tensor will be able to do it.
- 
+
 -------
 
 ### Make tensor expression's copy constructor private
@@ -154,6 +219,16 @@ The slice in python and other languages support negative step which in turn make
 **Description**
 
 As per the request of the mentor the tensor expression should be more hidden from the user and this is possible if we make the tensor expression copy constructor private so that expressions are treated as tensor(means evaluated) instead of being un-evaluated. 
+
+**Example**
+
+```cpp
+auto result = t1 + t2; // t1 and t2 are tensors
+static_assert(ublas::is_tensor<result>::value); // at this moment it fails
+static_assert(ublas::is_tensor_expression<result>::value); // at this moment it passes
+```
+
+
 
 Link to the issue is [here](https://github.com/BoostGSoC19/tensor/issues/57) 
 
